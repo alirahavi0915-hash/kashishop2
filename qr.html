@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کیوآر کد فروشگاه — چاپ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b4512e'/%3E%3Cpath d='M8 8h7v7H8zM17 8h7v7h-7zM8 17h7v7H8zM17 17h7v7h-7z' fill='%23faf7f3' opacity='.9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f9fc;--ink:#14202b;--muted:#677486;--line:#dde5ef;
+    --accent:#1c5aa8;--accent-dark:#123f75;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);line-height:1.8;
+    font-family:"Vazirmatn",system-ui,-apple-system,sans-serif;
+    padding:24px 16px 40px;
+  }
+  .sheet{
+    width:min(520px,100%);margin:0 auto;background:#fff;border:1px solid var(--line);
+    border-radius:22px;padding:26px 24px 24px;box-shadow:0 30px 60px -40px rgba(31,27,23,.5);
+    text-align:center;
+  }
+  .brand{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-bottom:1rem}
+  .brand__mark{
+    width:32px;height:32px;border-radius:9px;flex:0 0 auto;
+    background:
+      linear-gradient(90deg,transparent 47%,rgba(255,255,255,.6) 47% 53%,transparent 53%),
+      linear-gradient(0deg,transparent 47%,rgba(255,255,255,.6) 47% 53%,transparent 53%),
+      var(--accent);
+  }
+  .brand__text{display:flex;flex-direction:column;line-height:1.3;text-align:start}
+  .brand__text strong{font-size:.95rem;font-weight:800}
+  .brand__text span{font-size:.72rem;color:var(--muted)}
+  h1{font-size:1.05rem;font-weight:800;margin:0 0 .2rem;line-height:1.6}
+  .hint{font-size:.82rem;color:var(--muted);margin:0 0 1rem}
+  .qr{width:100%;max-width:300px;margin:0 auto}
+  .qr svg{width:100%;height:auto;display:block}
+  .url{
+    margin:.7rem 0 1.1rem;font-size:.82rem;color:var(--muted);
+    font-family:ui-monospace,"SF Mono",monospace;direction:ltr;word-break:break-all;
+  }
+  dl{
+    margin:0 0 1.1rem;text-align:start;border-top:1px solid var(--line);padding-top:.8rem;
+  }
+  dl div{display:flex;gap:1rem;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid var(--line)}
+  dl div:last-child{border-bottom:0}
+  dt{font-size:.78rem;color:var(--muted);flex:0 0 auto;margin:0}
+  dd{margin:0;font-size:.84rem;font-weight:600;text-align:end}
+  dd a{color:var(--accent-dark);text-decoration:none;border-bottom:1px solid rgba(28,90,168,.35)}
+  .tools{width:min(520px,100%);margin:18px auto 0;display:flex;flex-direction:column;gap:.7rem}
+  label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+  input{
+    font:inherit;font-size:.9rem;padding:.6rem .75rem;border:1px solid var(--line);
+    border-radius:10px;background:#fff;color:var(--ink);direction:ltr;
+  }
+  .buttons{display:flex;gap:.6rem;flex-wrap:wrap}
+  button{
+    font:inherit;font-weight:700;font-size:.9rem;padding:.7rem 1.2rem;border-radius:999px;
+    border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;flex:1 1 160px;
+  }
+  button.ghost{background:#fff;color:var(--accent-dark)}
+  .note{font-size:.76rem;color:var(--muted);margin:0;line-height:1.9}
+
+  @media print{
+    @page{size:A5;margin:8mm}
+    body{background:#fff;padding:0}
+    .tools,.note,.no-print{display:none!important}
+    .sheet{
+      width:100%;max-width:none;border:0;border-radius:0;box-shadow:none;padding:6mm;
+    }
+    .qr{max-width:none;width:62mm;margin:0 auto}
+    h1{font-size:13pt}
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="brand">
+    <span class="brand__mark" aria-hidden="true"></span>
+    <span class="brand__text">
+      <strong>کاشی و سرامیک و گرانیت</strong>
+      <span>راهوی زاده</span>
+    </span>
+  </div>
+
+  <h1>برای دیدن موجودی و قیمت اسکن کنید</h1>
+  <p class="hint">دوربین گوشی را روی کیوآر کد بگیرید</p>
+
+  <div class="qr" id="qr"></div>
+  <p class="url" id="qr-url"></p>
+
+  <dl>
+    <div><dt>آدرس</dt><dd data-address></dd></div>
+    <div><dt>ساعت کاری</dt><dd data-hours></dd></div>
+    <div><dt>تلفن</dt><dd><a data-tel data-phone-text></a></dd></div>
+  </dl>
+
+  <p class="note no-print">
+    این صفحه برای چاپ است: روی «چاپ» بزنید یا تصویر PNG را دانلود کنید.
+    کیوآر را کوچک‌تر از ۳×۳ سانتی‌متر چاپ نکنید تا موبایل راحت بخواند.
+  </p>
+</div>
+
+<div class="tools no-print">
+  <label>
+    آدرس داخل کیوآر کد
+    <input id="url-input" type="url" inputmode="url" spellcheck="false" autocomplete="off">
+  </label>
+  <div class="buttons">
+    <button id="print">چاپ</button>
+    <button id="download" class="ghost">دانلود تصویر PNG</button>
+  </div>
+</div>
+
+<script src="shop.js"></script>
+<script src="qrcode.js"></script>
+<script>
+(function () {
+  var input = document.getElementById('url-input');
+  var qrBox = document.getElementById('qr');
+  var urlText = document.getElementById('qr-url');
+  var STORE_KEY = 'rahavizadeh-qr-url';
+
+  function qrSVG(text) {
+    var qr = qrcode(0, 'M');   // نوع خودکار، تصحیح خطای M
+    qr.addData(text);
+    qr.make();
+
+    var n = qr.getModuleCount();
+    var margin = 3;
+    var total = n + margin * 2;
+    var path = '';
+
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) {
+          path += 'M' + (c + margin) + ' ' + (r + margin) + 'h1v1h-1z';
+        }
+      }
+    }
+
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total +
+      '" shape-rendering="crispEdges" role="img" aria-label="کیو آر کد سایت">' +
+      '<rect width="' + total + '" height="' + total + '" fill="#ffffff"/>' +
+      '<path d="' + path + '" fill="#151312"/>' +
+    '</svg>';
+  }
+
+  function currentUrl() {
+    var value = (input.value || '').trim();
+    return value || SHOP.siteUrl || (location.origin + '/');
+  }
+
+  /* زیر کیوآر فقط نام کوتاه سایت می‌آید، نه آدرس کامل */
+  function shortName(url) {
+    var host = url.replace(/^https?:\/\//, '').split('/')[0];
+    return host.split('.')[0].split('-')[0];
+  }
+
+  function render() {
+    var url = currentUrl();
+    qrBox.innerHTML = qrSVG(url);
+    urlText.textContent = shortName(url);
+    try { localStorage.setItem(STORE_KEY, url); } catch (e) {}
+  }
+
+  function downloadPNG() {
+    var svg = qrBox.querySelector('svg');
+    if (!svg) return;
+
+    var box = svg.viewBox.baseVal;
+    var scale = Math.max(1, Math.round(1024 / box.width));
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.round(box.width * scale);
+    canvas.height = Math.round(box.height * scale);
+
+    var blob = new Blob(
+      [new XMLSerializer().serializeToString(svg)],
+      { type: 'image/svg+xml;charset=utf-8' }
+    );
+    var objectUrl = URL.createObjectURL(blob);
+    var img = new Image();
+
+    img.onload = function () {
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(objectUrl);
+
+      var link = document.createElement('a');
+      link.href = canvas.toDataURL('image/png');
+      link.download = 'qr-rahavizadeh-kashi.png';
+      link.click();
+    };
+
+    img.src = objectUrl;
+  }
+
+  /* اطلاعات فروشگاه از shop.js */
+  document.querySelectorAll('[data-address]').forEach(function (el) {
+    el.textContent = SHOP.address;
+  });
+  document.querySelectorAll('[data-hours]').forEach(function (el) {
+    el.textContent = SHOP.hours;
+  });
+  document.querySelectorAll('[data-phone-text]').forEach(function (el) {
+    el.textContent = SHOP.phoneDisplay;
+  });
+  document.querySelectorAll('[data-tel]').forEach(function (a) {
+    a.href = 'tel:' + SHOP.phone;
+  });
+
+  var saved = '';
+  try { saved = localStorage.getItem(STORE_KEY) || ''; } catch (e) {}
+  if (saved && !/^https?:\/\//.test(saved)) saved = '';
+  input.value = saved || currentUrl();
+
+  input.addEventListener('input', render);
+  input.addEventListener('change', render);
+  document.getElementById('print').addEventListener('click', function () {
+    window.print();
+  });
+  document.getElementById('download').addEventListener('click', downloadPNG);
+
+  render();
+})();
+</script>
+</body>
+</html>
