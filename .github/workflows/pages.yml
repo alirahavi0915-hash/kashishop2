@@ -1,5 +1,6 @@
 name: Deploy to GitHub Pages
 
+# هر push روی main سایت را روی GitHub Pages به‌روز می‌کند
 on:
   push:
     branches: [main]
