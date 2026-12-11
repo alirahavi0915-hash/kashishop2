@@ -93,8 +93,33 @@ const INVENTORY = [
   { brand: 'besli',    w: 120, h: 60,  finish: 'nano',  carton: 2.16 }
 ];
 
+/* طرح‌های کارخانه‌ی فیروزه (designs.js) — همه به‌جز ۶۰×۶۰ و ۸۰×۱۲۰.
+   متراژ کارتن پیش‌فرض است تا فروشگاه خودش اصلاح کند. */
+const DEFAULT_CARTON = {
+  '20x120': 1.38,
+  '120x40': 1.44,
+  '120x60': 1.44,
+  '75x75': 1.64,
+  '40x100': 1.6
+};
+
+const OWN_ROWS = INVENTORY.length;
+
+DESIGNS.forEach(([w, h, modelFa, model, colour, finish, file]) => {
+  const exists = INVENTORY.slice(0, OWN_ROWS).some(
+    (it) => it.brand === 'firouzeh' && it.w === w && it.h === h && it.modelFa === modelFa
+  );
+  if (exists) return;
+
+  INVENTORY.push({
+    brand: 'firouzeh', w, h, finish, colour, model, modelFa,
+    carton: DEFAULT_CARTON[w + 'x' + h] || 1.44,
+    image: DESIGN_BASE + file
+  });
+});
+
 /* ترتیب نمایش ابعاد در جدول */
-const SIZE_ORDER = ['20x120', '120x40', '120x60', '75x75', '80x80', '100x100', '120x120', '100x200'];
+const SIZE_ORDER = ['20x120', '120x40', '120x60', '75x75', '40x100', '80x80', '100x100', '120x120', '100x200'];
 
 /* ---------- helpers ---------- */
 const faNum = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -137,10 +162,17 @@ function usageOf(it) {
   return 'کف پذیرایی، راهرو و فضای عمومی';
 }
 
+/* نام طرح با رنگش، تا دو طرح هم‌نام قاطی نشوند */
+function designName(it) {
+  if (!it.modelFa) return '';
+  return it.colour && !it.modelFa.includes(it.colour) ? it.modelFa + ' ' + it.colour : it.modelFa;
+}
+
 /* نام کامل محصول: برند + نام طرح + ابعاد و لعاب */
 function titleOf(it) {
-  const model = it.modelFa ? ' ' + it.modelFa : '';
-  return BRAND_LABEL[it.brand] + model + ' — ' + sizeLabel(it) + ' ' + FINISH_LABEL[it.finish];
+  const name = designName(it);
+  return BRAND_LABEL[it.brand] + (name ? ' ' + name : '') +
+    ' — ' + sizeLabel(it) + ' ' + FINISH_LABEL[it.finish];
 }
 
 /* ---------- state & elements ---------- */
@@ -178,8 +210,8 @@ function photosOf(it) {
 
 /* نام مدل روی عکس: «مگنوم — ۲۰×۱۲۰ مات • عکس ۲ از ۶» */
 function photoName(it) {
-  const model = it.modelFa || it.model;
-  return (model ? model + ' — ' : '') + sizeLabel(it) + ' ' + FINISH_LABEL[it.finish];
+  const name = designName(it) || it.model;
+  return (name ? name + ' — ' : '') + sizeLabel(it) + ' ' + FINISH_LABEL[it.finish];
 }
 
 function photoCaption(it, i) {
@@ -223,7 +255,7 @@ function swatchHTML(it) {
 /* ---------- products ---------- */
 function cardHTML(it, plain) {
   const title = plain
-    ? (it.modelFa ? it.modelFa + ' — ' : '') + sizeLabel(it) + ' ' + FINISH_LABEL[it.finish]
+    ? (designName(it) ? designName(it) + ' — ' : '') + sizeLabel(it) + ' ' + FINISH_LABEL[it.finish]
     : titleOf(it);
   return (
     '<article class="card">' +
@@ -368,6 +400,8 @@ function openModal(id) {
 
   const specs = [
     ['برند', BRAND_LABEL[it.brand]],
+    ...(designName(it) ? [['طرح', designName(it)]] : []),
+    ...(it.colour ? [['رنگ', it.colour]] : []),
     ['ابعاد', sizeLabel(it) + ' سانتی‌متر'],
     ['لعاب', FINISH_LABEL[it.finish]],
     ['متراژ هر کارتن', faDec(it.carton) + ' متر مربع'],
@@ -401,7 +435,7 @@ function openModal(id) {
           waHref(
             'سلام، برای این محصول قیمت و موجودی می‌خواهم:\n' +
             'برند: ' + BRAND_LABEL[it.brand] + '\n' +
-            (it.modelFa ? 'طرح: ' + it.modelFa + '\n' : '') +
+            (designName(it) ? 'طرح: ' + designName(it) + '\n' : '') +
             'ابعاد: ' + sizeLabel(it) + '\n' +
             'لعاب: ' + FINISH_LABEL[it.finish]
           ) +
@@ -545,7 +579,7 @@ function toNum(value) {
 function renderCalcOptions() {
   calcItem.innerHTML = ITEMS.map((it) =>
     '<option value="' + it.id + '">' +
-      BRAND_LABEL[it.brand] + (it.modelFa ? ' ' + it.modelFa : '') + ' ' +
+      BRAND_LABEL[it.brand] + (designName(it) ? ' ' + designName(it) : '') + ' ' +
       sizeLabel(it) + ' ' + FINISH_LABEL[it.finish] +
       ' — کارتن ' + faDec(it.carton) + ' متر' +
     '</option>'
@@ -578,7 +612,7 @@ function runCalc() {
   calcWa.href = waHref(
     'سلام، برای ' + faDec(round2(area)) + ' متر مربع این مدل را می‌خواهم:\n' +
     'برند: ' + BRAND_LABEL[it.brand] + '\n' +
-    (it.modelFa ? 'طرح: ' + it.modelFa + '\n' : '') +
+    (designName(it) ? 'طرح: ' + designName(it) + '\n' : '') +
     'ابعاد: ' + sizeLabel(it) + '\n' +
     'لعاب: ' + FINISH_LABEL[it.finish] + '\n' +
     'دوره: ' + faDec(period) + ' متر، ارتفاع: ' + faDec(h) + ' متر'
