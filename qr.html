@@ -159,7 +159,11 @@
 
   /* زیر کیوآر فقط نام کوتاه سایت می‌آید، نه آدرس کامل */
   function shortName(url) {
-    var host = url.replace(/^https?:\/\//, '').split('/')[0];
+    var rest = url.replace(/^https?:\/\//, '');
+    var host = rest.split('/')[0];
+    var firstPath = rest.slice(host.length).split('/').filter(Boolean)[0] || '';
+    /* روی github.io نام کوتاه، نام مخزن است */
+    if (/\.github\.io$/i.test(host) && firstPath) return firstPath;
     return host.split('.')[0].split('-')[0];
   }
 
