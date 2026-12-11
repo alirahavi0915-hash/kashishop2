@@ -56,7 +56,7 @@ const FINISHES = [
 /* موجودی فروشگاه — متراژ بر حسب متر مربع برای هر کارتن.
    pcs: اگر تعداد در کارتن را می‌دانی مستقیم بنویس، وگرنه خودکار حساب می‌شود. */
 const INVENTORY = [
-  { brand: 'firouzeh', w: 20,  h: 120, finish: 'matte', carton: 1.44, model: 'MAGNUM', image: 'images/firouzeh-20x120-matte.jpg',
+  { brand: 'firouzeh', w: 20,  h: 120, finish: 'matte', carton: 1.38, model: 'MAGNUM', modelFa: 'مگنوم', image: 'images/firouzeh-20x120-matte.jpg',
     images: [
       'images/firouzeh-20x120-matte.jpg',
       'images/firouzeh-20x120-matte-2.jpg',
@@ -65,7 +65,7 @@ const INVENTORY = [
       'images/firouzeh-20x120-matte-5.jpg',
       'images/firouzeh-20x120-matte-6.jpg'
     ] },
-  { brand: 'firouzeh', w: 120, h: 40,  finish: 'matte', carton: 1.44, model: 'ARENA', image: 'images/firouzeh-120x40-matte.jpg',
+  { brand: 'firouzeh', w: 120, h: 40,  finish: 'matte', carton: 1.44, model: 'ARENA', modelFa: 'آرنا', image: 'images/firouzeh-120x40-matte.jpg',
     images: [
       'images/firouzeh-120x40-matte.jpg',
       'images/firouzeh-120x40-matte-2.jpg',
@@ -75,8 +75,8 @@ const INVENTORY = [
       'images/firouzeh-120x40-matte-6.jpg',
       'images/firouzeh-120x40-matte-7.jpg'
     ] },
-  { brand: 'firouzeh', w: 120, h: 60,  finish: 'matte', carton: 1.44, model: 'CLAY', image: 'images/firouzeh-120x60-matte.jpg' },
-  { brand: 'firouzeh', w: 75,  h: 75,  finish: 'matte', carton: 1.64, pcs: 3, model: 'DAKOTA', image: 'images/firouzeh-75x75-matte.png' },
+  { brand: 'firouzeh', w: 120, h: 60,  finish: 'matte', carton: 1.44, model: 'CLAY', modelFa: 'کلای', image: 'images/firouzeh-120x60-matte.jpg' },
+  { brand: 'firouzeh', w: 75,  h: 75,  finish: 'matte', carton: 1.64, pcs: 3, model: 'DAKOTA', modelFa: 'داکوتا', image: 'images/firouzeh-75x75-matte.png' },
   { brand: 'firouzeh', w: 75,  h: 75,  finish: 'gloss', carton: 1.68 },
   { brand: 'negar',    w: 120, h: 60,  finish: 'matte', carton: 1.44 },
   { brand: 'zohreh',   w: 120, h: 60,  finish: 'nano',  carton: 1.44 },
@@ -137,8 +137,10 @@ function usageOf(it) {
   return 'کف پذیرایی، راهرو و فضای عمومی';
 }
 
+/* نام کامل محصول: برند + نام طرح + ابعاد و لعاب */
 function titleOf(it) {
-  return BRAND_LABEL[it.brand] + ' — ' + sizeLabel(it) + ' ' + FINISH_LABEL[it.finish];
+  const model = it.modelFa ? ' ' + it.modelFa : '';
+  return BRAND_LABEL[it.brand] + model + ' — ' + sizeLabel(it) + ' ' + FINISH_LABEL[it.finish];
 }
 
 /* ---------- state & elements ---------- */
@@ -174,9 +176,10 @@ function photosOf(it) {
   return it.images && it.images.length ? it.images : [photoPath(it)];
 }
 
-/* نام مدل روی عکس: «CLAY — عکس ۲ از ۷» */
+/* نام مدل روی عکس: «مگنوم — ۲۰×۱۲۰ مات • عکس ۲ از ۶» */
 function photoName(it) {
-  return (it.model ? it.model + ' — ' : '') + sizeLabel(it) + ' ' + FINISH_LABEL[it.finish];
+  const model = it.modelFa || it.model;
+  return (model ? model + ' — ' : '') + sizeLabel(it) + ' ' + FINISH_LABEL[it.finish];
 }
 
 function photoCaption(it, i) {
@@ -220,8 +223,8 @@ function swatchHTML(it) {
 /* ---------- products ---------- */
 function cardHTML(it, plain) {
   const title = plain
-    ? sizeLabel(it) + ' ' + FINISH_LABEL[it.finish]
-    : BRAND_LABEL[it.brand] + ' — ' + sizeLabel(it) + ' ' + FINISH_LABEL[it.finish];
+    ? (it.modelFa ? it.modelFa + ' — ' : '') + sizeLabel(it) + ' ' + FINISH_LABEL[it.finish]
+    : titleOf(it);
   return (
     '<article class="card">' +
       '<button class="card__media" data-open="' + it.id + '" aria-label="جزئیات ' + titleOf(it) + '">' +
@@ -369,7 +372,6 @@ function openModal(id) {
     ['لعاب', FINISH_LABEL[it.finish]],
     ['متراژ هر کارتن', faDec(it.carton) + ' متر مربع'],
     ['تعداد در کارتن', faNum(it.pcs) + ' عدد'],
-    ['تعداد در متر مربع', faDec(Math.round(it.perM2 * 100) / 100) + ' عدد'],
     ['کاربرد پیشنهادی', usageOf(it)]
   ];
 
@@ -399,6 +401,7 @@ function openModal(id) {
           waHref(
             'سلام، برای این محصول قیمت و موجودی می‌خواهم:\n' +
             'برند: ' + BRAND_LABEL[it.brand] + '\n' +
+            (it.modelFa ? 'طرح: ' + it.modelFa + '\n' : '') +
             'ابعاد: ' + sizeLabel(it) + '\n' +
             'لعاب: ' + FINISH_LABEL[it.finish]
           ) +
@@ -542,7 +545,8 @@ function toNum(value) {
 function renderCalcOptions() {
   calcItem.innerHTML = ITEMS.map((it) =>
     '<option value="' + it.id + '">' +
-      BRAND_LABEL[it.brand] + ' ' + sizeLabel(it) + ' ' + FINISH_LABEL[it.finish] +
+      BRAND_LABEL[it.brand] + (it.modelFa ? ' ' + it.modelFa : '') + ' ' +
+      sizeLabel(it) + ' ' + FINISH_LABEL[it.finish] +
       ' — کارتن ' + faDec(it.carton) + ' متر' +
     '</option>'
   ).join('');
@@ -574,6 +578,7 @@ function runCalc() {
   calcWa.href = waHref(
     'سلام، برای ' + faDec(round2(area)) + ' متر مربع این مدل را می‌خواهم:\n' +
     'برند: ' + BRAND_LABEL[it.brand] + '\n' +
+    (it.modelFa ? 'طرح: ' + it.modelFa + '\n' : '') +
     'ابعاد: ' + sizeLabel(it) + '\n' +
     'لعاب: ' + FINISH_LABEL[it.finish] + '\n' +
     'دوره: ' + faDec(period) + ' متر، ارتفاع: ' + faDec(h) + ' متر'
