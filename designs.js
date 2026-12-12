@@ -136,5 +136,16 @@ const DESIGNS = [
   [20, 120, 'نبولا', 'NEBULA', 'بژ', 'matte', 'dbbc21dce56117f5755c5374f9dbbe81.jpg'],
   [20, 120, 'جنسیس', 'GENSIS', 'قهوه ای', 'matte', 'b796271378972d205f06f179fef75112.jpg'],
   [20, 120, 'سالرنو', 'SALERNO', 'نسکافه‌ای', 'matte', '85d1a3b90c6e43cf881d52eedf318bdd.jpg'],
-  [20, 120, 'پریسکو', 'PRISCO', 'کرم روشن', 'matte', 'bafbc358f28989e1daacd8d8edbd6ea9.jpg']
+  [20, 120, 'پریسکو', 'PRISCO', 'کرم روشن', 'matte', 'bafbc358f28989e1daacd8d8edbd6ea9.jpg'],
+
+  /* ---------- طرح‌هایی که در لیست محصولات نبودند، از صفحه‌ی خودشان ---------- */
+  [60, 120, 'ادونس', 'ADVANCE', 'کرم', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/31ea3a0a010b4087682c2c20cfbf5e80.jpg'],
+  [60, 120, 'برنادو', 'BERNADO', 'کرم', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/2ca87a21784c44848245aaf423a0388f.jpg'],
+  [60, 120, 'کاتانیا', 'KATANIA', 'اکسید', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/fa08d4e9211ba43ad84faa6a161b19bf.jpg'],
+  [60, 120, 'ساتواریو', 'SATVARIO', 'طوسی', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/bbac0ab1a1cfe8ef24e8023938d183ab.jpg'],
+  [60, 120, 'ادونس', 'ADVANCE', 'صدفی', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/f9c63b9712b5f0e19bd7737294ffed82.jpg'],
+  [60, 120, 'برنچ آبی نقره‌ای', 'BRANCH SILVER BLUE', 'آبی نقره ای', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/4b050759bf25d19b3c5d438450601427.jpg'],
+  [60, 120, 'برنچ طوسی روشن', 'BRANCH LIGHT GRAY', 'طوسی روشن', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/2045de48fc6081fed7b6890ccbb40dd5.jpg'],
+  [75, 75, 'برنچ آبی و نقره‌ای', 'BRANCH SILVER & BLUE', 'آبی نقره ای', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/6cd2fa765115be826be2b4a9f9b6e120.jpg'],
+  [75, 75, 'ساتواریو', 'SATVARIO', 'طوسی', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/888a1468d0edefe64381e479b9c358bd.jpg']
 ];
