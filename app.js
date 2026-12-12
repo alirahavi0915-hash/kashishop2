@@ -480,20 +480,31 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ---------- inventory table ---------- */
+/* هر ردیف جدول = یک ترکیب برند و ابعاد و لعاب با تعداد مدل‌هایش،
+   تا طرح‌های هم‌اندازه به‌صورت ردیف‌های تکراری دیده نشوند. */
 function renderSizes() {
-  const sorted = [...ITEMS].sort((a, b) => {
-    const sa = SIZE_ORDER.indexOf(a.w + 'x' + a.h);
-    const sb = SIZE_ORDER.indexOf(b.w + 'x' + b.h);
-    return sa - sb || a.finish.localeCompare(b.finish) || a.brand.localeCompare(b.brand);
-  });
+  const groups = new Map();
 
-  sizesBody.innerHTML = sorted.map((it) =>
+  [...ITEMS]
+    .sort((a, b) => {
+      const sa = SIZE_ORDER.indexOf(a.w + 'x' + a.h);
+      const sb = SIZE_ORDER.indexOf(b.w + 'x' + b.h);
+      return sa - sb || a.finish.localeCompare(b.finish) || a.brand.localeCompare(b.brand);
+    })
+    .forEach((it) => {
+      const key = it.w + 'x' + it.h + '|' + it.finish + '|' + it.brand;
+      if (!groups.has(key)) groups.set(key, { it, count: 0 });
+      groups.get(key).count += 1;
+    });
+
+  sizesBody.innerHTML = [...groups.values()].map(({ it, count }) =>
     '<tr>' +
       '<td>' + sizeLabel(it) + '</td>' +
       '<td>' + FINISH_LABEL[it.finish] + '</td>' +
       '<td>' + BRAND_LABEL[it.brand] + '</td>' +
       '<td>' + faDec(it.carton) + '</td>' +
       '<td>' + faNum(it.pcs) + '</td>' +
+      '<td>' + faNum(count) + ' مدل</td>' +
     '</tr>'
   ).join('');
 }
