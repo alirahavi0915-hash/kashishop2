@@ -128,6 +128,22 @@ const faDec = (n) =>
 const waHref = (text) =>
   'https://wa.me/' + SHOP.whatsapp + '?text=' + encodeURIComponent(text);
 
+/* روی موبایل، اپ واتساپ را مستقیم با همان چت و متن باز می‌کنیم؛
+   لینک wa.me گاهی فقط خود اپ را باز می‌کند و چت را نمی‌آورد. */
+const isTouch = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+function openWhatsApp(e) {
+  if (!isTouch) return;
+  const a = e.target.closest('a[href*="wa.me/"]');
+  if (!a) return;
+  const text = (a.getAttribute('href').match(/[?&]text=([^&]*)/) || [])[1] || '';
+  e.preventDefault();
+  window.location.href =
+    'whatsapp://send?phone=' + SHOP.whatsapp + '&text=' + text;
+}
+
+document.addEventListener('click', openWhatsApp);
+
 /* آدرس سایت برای canonical و Open Graph؛ اگر در shop.js خالی باشد
    از آدرس خود همین صفحه استفاده می‌شود. */
 const siteUrl = () => SHOP.siteUrl || (location.origin + '/');
