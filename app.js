@@ -99,8 +99,7 @@ const DEFAULT_CARTON = {
   '20x120': 1.38,
   '120x40': 1.44,
   '120x60': 1.44,
-  '75x75': 1.64,
-  '40x100': 1.6
+  '75x75': 1.64
 };
 
 const OWN_ROWS = INVENTORY.length;
@@ -119,7 +118,7 @@ DESIGNS.forEach(([w, h, modelFa, model, colour, finish, file]) => {
 });
 
 /* ترتیب نمایش ابعاد در جدول */
-const SIZE_ORDER = ['20x120', '120x40', '120x60', '75x75', '40x100', '80x80', '100x100', '120x120', '100x200'];
+const SIZE_ORDER = ['20x120', '120x40', '120x60', '75x75', '80x80', '100x100', '120x120', '100x200'];
 
 /* ---------- helpers ---------- */
 const faNum = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
