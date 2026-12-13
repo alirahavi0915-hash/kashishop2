@@ -104,15 +104,24 @@ const DEFAULT_CARTON = {
 
 const OWN_ROWS = INVENTORY.length;
 
+/* کارخانه ابعاد را گاهی برعکس فروشگاه می‌نویسد (۶۰×۱۲۰ به‌جای ۱۲۰×۶۰)،
+   تا یک طرح دو بار اضافه نشود. */
+const ORIENT = {
+  '60x120': [120, 60],
+  '40x120': [120, 40]
+};
+
 DESIGNS.forEach(([w, h, modelFa, model, colour, finish, file]) => {
+  const [ow, oh] = ORIENT[w + 'x' + h] || [w, h];
+
   const exists = INVENTORY.slice(0, OWN_ROWS).some(
-    (it) => it.brand === 'firouzeh' && it.w === w && it.h === h && it.modelFa === modelFa
+    (it) => it.brand === 'firouzeh' && it.w === ow && it.h === oh && it.modelFa === modelFa
   );
   if (exists) return;
 
   INVENTORY.push({
-    brand: 'firouzeh', w, h, finish, colour, model, modelFa,
-    carton: DEFAULT_CARTON[w + 'x' + h] || 1.44,
+    brand: 'firouzeh', w: ow, h: oh, finish, colour, model, modelFa,
+    carton: DEFAULT_CARTON[ow + 'x' + oh] || 1.44,
     image: /^https?:/.test(file) ? file : DESIGN_BASE + file
   });
 });
