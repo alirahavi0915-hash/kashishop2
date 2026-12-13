@@ -130,12 +130,12 @@ p{margin:0}
 .menu__item:hover{color:var(--accent)}
 .menu__chev{
   width:9px;height:9px;flex:0 0 auto;
-  border-inline-end:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
   transform:rotate(45deg) translate(-1px,-1px);transition:transform .2s ease;
 }
 .menu__item[aria-expanded="true"] .menu__chev,
 .menu__brand-head[aria-expanded="true"] .menu__chev{
-  transform:rotate(225deg) translate(-1px,-1px);border-color:var(--accent);
+  transform:rotate(-135deg) translate(1px,1px);border-color:var(--accent);
 }
 .menu__sub{padding-inline-start:.5rem;border-inline-start:2px solid var(--accent-soft);margin:.15rem 0 .2rem}
 
