@@ -693,7 +693,9 @@ function renderMenuProducts() {
           '<button class="menu__brand-head" type="button" data-brand-toggle="' + b.id + '" aria-expanded="false">' +
             '<span>' + b.label + '</span>' +
             '<span class="menu__count">' + faNum(items.length) + ' مدل</span>' +
-            '<span class="menu__chev" aria-hidden="true"></span>' +
+            '<span class="menu__chev" aria-hidden="true">' +
+              '<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5 6 6.5l5-5"/></svg>' +
+            '</span>' +
           '</button>' +
           '<div class="menu__sizes" id="menu-sizes-' + b.id + '" hidden>' +
             sizes.map((s) => {
