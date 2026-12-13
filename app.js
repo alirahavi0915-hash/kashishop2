@@ -188,6 +188,7 @@ const productsHead = document.getElementById('products-head');
 const brandsNav = document.getElementById('brands-nav');
 
 let activeFinish = 'all';
+let activeSize = 'all';
 
 /* آدرس صفحه‌ی هر برند: #/brand/firouzeh */
 function routeBrand() {
@@ -282,7 +283,8 @@ function render() {
   const list = ITEMS.filter(
     (it) =>
       (!brand || it.brand === brand) &&
-      (activeFinish === 'all' || it.finish === activeFinish)
+      (activeFinish === 'all' || it.finish === activeFinish) &&
+      (activeSize === 'all' || it.w + 'x' + it.h === activeSize)
   );
 
   grid.innerHTML = list.length
@@ -378,6 +380,8 @@ function renderAll() {
   renderBrandPage(brand);
   renderFilters();
   render();
+  renderMenuSizes();
+  renderSizeBar();
 }
 
 window.addEventListener('hashchange', () => {
@@ -640,6 +644,81 @@ function bindCalc() {
   renderCalcOptions();
   runCalc();
 }
+
+/* ---------- menu & size filter ---------- */
+const menu = document.getElementById('menu');
+const menuOpen = document.getElementById('menu-open');
+const menuSizes = document.getElementById('menu-sizes');
+const sizeBar = document.getElementById('size-bar');
+const sizeBarValue = document.getElementById('size-bar-value');
+const sizeClear = document.getElementById('size-clear');
+
+const sizeLabelOf = (key) => {
+  const [w, h] = key.split('x');
+  return faDec(+w) + '×' + faDec(+h);
+};
+
+function openMenu() {
+  menu.hidden = false;
+  menuOpen.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMenu() {
+  menu.hidden = true;
+  menuOpen.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+/* ابعادهای موجود در منو؛ با هر کلیک فقط محصولات همان ابعاد نشان داده می‌شود */
+function renderMenuSizes() {
+  const sizes = [...new Set(ITEMS.map((it) => it.w + 'x' + it.h))]
+    .sort((a, b) => SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b));
+
+  menuSizes.innerHTML =
+    '<button class="menu__size" type="button" data-size="all"' +
+      (activeSize === 'all' ? ' aria-current="true"' : '') + '>همه ابعاد</button>' +
+    sizes.map((s) => {
+      const count = ITEMS.filter((it) => it.w + 'x' + it.h === s).length;
+      return (
+        '<button class="menu__size" type="button" data-size="' + s + '"' +
+          (activeSize === s ? ' aria-current="true"' : '') + '>' +
+          sizeLabelOf(s) +
+          '<span>' + faNum(count) + ' مدل</span>' +
+        '</button>'
+      );
+    }).join('');
+}
+
+function renderSizeBar() {
+  if (activeSize === 'all') {
+    sizeBar.hidden = true;
+    return;
+  }
+  sizeBar.hidden = false;
+  sizeBarValue.textContent = sizeLabelOf(activeSize);
+}
+
+menuOpen.addEventListener('click', openMenu);
+menu.addEventListener('click', (e) => {
+  if (e.target.closest('[data-menu-close]')) closeMenu();
+
+  const sizeBtn = e.target.closest('[data-size]');
+  if (!sizeBtn) return;
+
+  activeSize = sizeBtn.dataset.size;
+  renderAll();
+  closeMenu();
+  const section = document.getElementById('products');
+  if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+sizeClear.addEventListener('click', () => {
+  activeSize = 'all';
+  renderAll();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !menu.hidden) closeMenu();
+});
 
 /* ---------- bindings ---------- */
 function bindContacts() {

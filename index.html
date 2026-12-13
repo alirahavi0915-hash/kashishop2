@@ -26,8 +26,10 @@
 
 <header class="site-header" id="top">
   <div class="wrap header__inner">
+    <button class="menu-btn" id="menu-open" aria-label="منو" aria-controls="menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
     <a class="brand" href="#top">
-      <span class="brand__mark" aria-hidden="true"></span>
       <span class="brand__text">
         <strong>کاشی و سرامیک و گرانیت</strong>
         <small>راهوی زاده</small>
@@ -43,6 +45,43 @@
     <a class="btn btn--accent btn--sm" data-wa="سلام، برای استعلام قیمت کاشی و سرامیک پیام می‌دهم.">استعلام قیمت</a>
   </div>
 </header>
+
+<!-- MENU -->
+<div class="menu" id="menu" hidden>
+  <div class="menu__backdrop" data-menu-close></div>
+  <aside class="menu__panel" role="dialog" aria-modal="true" aria-label="منوی سایت">
+    <div class="menu__head">
+      <span class="menu__title">منو</span>
+      <button class="menu__close" data-menu-close aria-label="بستن">×</button>
+    </div>
+
+    <div class="menu__group">
+      <span class="menu__label">دسترسی</span>
+      <a href="#products" data-menu-close>محصولات</a>
+      <a href="#projects" data-menu-close>راهنمای لعاب</a>
+      <a href="#guide" data-menu-close>راهنمای خرید</a>
+      <a href="#about" data-menu-close>درباره ما</a>
+    </div>
+
+    <div class="menu__group">
+      <span class="menu__label">ابعاد</span>
+      <div class="menu__sizes" id="menu-sizes"></div>
+    </div>
+
+    <div class="menu__group">
+      <span class="menu__label">ارتباط</span>
+      <a data-tel data-phone-text></a>
+      <a data-wa="سلام، از سایت پیام می‌دهم.">واتساپ</a>
+      <a href="qr.html">کیوآر کد برای چاپ</a>
+    </div>
+
+    <div class="menu__group">
+      <span class="menu__label">نمایشگاه</span>
+      <p class="menu__text" data-address></p>
+      <p class="menu__text" data-hours></p>
+    </div>
+  </aside>
+</div>
 
 <main>
 
@@ -115,6 +154,11 @@
           <h2>کاشی و سرامیک موجود</h2>
         </div>
         <p class="section__note" id="inventory-note">برای دیدن مشخصات کامل و استعلام قیمت، روی هر محصول بزن.</p>
+      </div>
+
+      <div class="size-bar" id="size-bar" hidden>
+        <span>ابعاد انتخاب‌شده: <strong id="size-bar-value"></strong></span>
+        <button class="chip" id="size-clear" type="button">همه ابعاد</button>
       </div>
 
       <div class="filter-group">
