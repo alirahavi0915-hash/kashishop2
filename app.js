@@ -389,7 +389,7 @@ function renderAll() {
   renderBrandPage(brand);
   renderFilters();
   render();
-  renderMenuSizes();
+  renderMenuProducts();
   renderSizeBar();
 }
 
@@ -657,7 +657,7 @@ function bindCalc() {
 /* ---------- menu & size filter ---------- */
 const menu = document.getElementById('menu');
 const menuOpen = document.getElementById('menu-open');
-const menuSizes = document.getElementById('menu-sizes');
+const menuProducts = document.getElementById('menu-products');
 const sizeBar = document.getElementById('size-bar');
 const sizeBarValue = document.getElementById('size-bar-value');
 const sizeClear = document.getElementById('size-clear');
@@ -679,22 +679,33 @@ function closeMenu() {
   document.body.style.overflow = '';
 }
 
-/* ابعادهای موجود در منو؛ با هر کلیک فقط محصولات همان ابعاد نشان داده می‌شود */
-function renderMenuSizes() {
-  const sizes = [...new Set(ITEMS.map((it) => it.w + 'x' + it.h))]
-    .sort((a, b) => SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b));
+/* منو: محصولات → برندها → ابعاد هر برند؛ با هر ابعاد فقط محصولات همان ابعاد می‌آید */
+function renderMenuProducts() {
+  menuProducts.innerHTML =
+    '<button class="menu__size" type="button" data-size="all" data-brand="all">همه محصولات</button>' +
+    BRANDS.map((b) => {
+      const items = ITEMS.filter((it) => it.brand === b.id);
+      const sizes = [...new Set(items.map((it) => it.w + 'x' + it.h))]
+        .sort((a, c) => SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(c));
 
-  menuSizes.innerHTML =
-    '<button class="menu__size" type="button" data-size="all"' +
-      (activeSize === 'all' ? ' aria-current="true"' : '') + '>همه ابعاد</button>' +
-    sizes.map((s) => {
-      const count = ITEMS.filter((it) => it.w + 'x' + it.h === s).length;
       return (
-        '<button class="menu__size" type="button" data-size="' + s + '"' +
-          (activeSize === s ? ' aria-current="true"' : '') + '>' +
-          sizeLabelOf(s) +
-          '<span>' + faNum(count) + ' مدل</span>' +
-        '</button>'
+        '<div class="menu__brand">' +
+          '<button class="menu__brand-head" type="button" data-brand-toggle="' + b.id + '" aria-expanded="false">' +
+            '<span>' + b.label + '</span>' +
+            '<span class="menu__count">' + faNum(items.length) + ' مدل</span>' +
+            '<span class="menu__chev" aria-hidden="true"></span>' +
+          '</button>' +
+          '<div class="menu__sizes" id="menu-sizes-' + b.id + '" hidden>' +
+            sizes.map((s) => {
+              const count = items.filter((it) => it.w + 'x' + it.h === s).length;
+              return (
+                '<button class="menu__size" type="button" data-size="' + s + '" data-brand="' + b.id + '">' +
+                  sizeLabelOf(s) + '<span>' + faNum(count) + ' مدل</span>' +
+                '</button>'
+              );
+            }).join('') +
+          '</div>' +
+        '</div>'
       );
     }).join('');
 }
@@ -710,14 +721,49 @@ function renderSizeBar() {
 
 menuOpen.addEventListener('click', openMenu);
 menu.addEventListener('click', (e) => {
-  if (e.target.closest('[data-menu-close]')) closeMenu();
+  if (e.target.closest('[data-menu-close]')) {
+    closeMenu();
+    return;
+  }
+
+  const toggle = e.target.closest('[data-toggle]');
+  if (toggle) {
+    const box = document.getElementById('menu-' + toggle.dataset.toggle);
+    const open = box.hidden;
+    box.hidden = !open;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
+  }
+
+  const brandToggle = e.target.closest('[data-brand-toggle]');
+  if (brandToggle) {
+    const box = document.getElementById('menu-sizes-' + brandToggle.dataset.brandToggle);
+    const open = box.hidden;
+    box.hidden = !open;
+    brandToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
+  }
 
   const sizeBtn = e.target.closest('[data-size]');
   if (!sizeBtn) return;
 
+  const brand = sizeBtn.dataset.brand;
   activeSize = sizeBtn.dataset.size;
-  renderAll();
+  activeFinish = 'all';
   closeMenu();
+
+  if (brand === 'all') {
+    if (location.hash.startsWith('#/brand/')) {
+      location.hash = '#products';
+    } else {
+      renderAll();
+    }
+  } else if (location.hash !== '#/brand/' + brand) {
+    location.hash = '#/brand/' + brand;
+  } else {
+    renderAll();
+  }
+
   const section = document.getElementById('products');
   if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });

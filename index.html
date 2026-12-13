@@ -55,30 +55,25 @@
       <button class="menu__close" data-menu-close aria-label="بستن">×</button>
     </div>
 
-    <div class="menu__group">
-      <span class="menu__label">دسترسی</span>
-      <a href="#products" data-menu-close>محصولات</a>
-      <a href="#projects" data-menu-close>راهنمای لعاب</a>
-      <a href="#guide" data-menu-close>راهنمای خرید</a>
-      <a href="#about" data-menu-close>درباره ما</a>
-    </div>
+    <a class="menu__item" href="#top" data-menu-close>صفحه اصلی</a>
 
-    <div class="menu__group">
-      <span class="menu__label">ابعاد</span>
-      <div class="menu__sizes" id="menu-sizes"></div>
-    </div>
+    <button class="menu__item" type="button" data-toggle="products" aria-expanded="false" aria-controls="menu-products">
+      محصولات
+      <span class="menu__chev" aria-hidden="true"></span>
+    </button>
+    <div class="menu__sub" id="menu-products" hidden></div>
 
-    <div class="menu__group">
-      <span class="menu__label">ارتباط</span>
-      <a data-tel data-phone-text></a>
-      <a data-wa="سلام، از سایت پیام می‌دهم.">واتساپ</a>
-      <a href="qr.html">کیوآر کد برای چاپ</a>
-    </div>
+    <a class="menu__item" href="#projects" data-menu-close>راهنمای لعاب</a>
+    <a class="menu__item" href="#guide" data-menu-close>راهنمای خرید</a>
+    <a class="menu__item" href="#about" data-menu-close>درباره ما</a>
+    <a class="menu__item" href="#contact" data-menu-close>تماس</a>
 
-    <div class="menu__group">
-      <span class="menu__label">نمایشگاه</span>
-      <p class="menu__text" data-address></p>
-      <p class="menu__text" data-hours></p>
+    <div class="menu__foot">
+      <a data-tel><span>تلفن</span><strong data-phone-text></strong></a>
+      <a data-wa="سلام، از سایت پیام می‌دهم."><span>واتساپ</span><strong>پیام</strong></a>
+      <a href="qr.html"><span>کیوآر برای چاپ</span><strong>بازکردن</strong></a>
+      <p data-address></p>
+      <p data-hours></p>
     </div>
   </aside>
 </div>
