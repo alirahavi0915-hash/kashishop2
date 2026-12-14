@@ -179,6 +179,7 @@ p{margin:0}
   font-size:.9rem;
 }
 .menu__row:last-child{border-bottom:0}
+.menu__text{margin:0;padding:.45rem .1rem;font-size:.82rem;line-height:1.9;color:var(--muted)}
 .menu__row span{color:var(--muted);font-size:.82rem}
 .menu__row strong{font-weight:600;color:var(--ink-2)}
 .menu__row:hover strong{color:var(--accent)}

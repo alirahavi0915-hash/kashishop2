@@ -396,8 +396,13 @@ function renderAll() {
 window.addEventListener('hashchange', () => {
   activeFinish = 'all';
   renderAll();
-  const section = document.getElementById('products');
-  if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  /* فقط وقتی صفحه‌ی یک برند باز شده، به محصولات برگرد؛
+     نه اینکه هر تغییر آدرس (مثل #projects) کاربر را به «همه برندها» ببرد. */
+  if (routeBrand()) {
+    const section = document.getElementById('products');
+    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 });
 
 /* ---------- modal ---------- */

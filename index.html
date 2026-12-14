@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -65,7 +65,16 @@
 
     <a class="menu__item" href="#projects" data-menu-close>راهنمای لعاب</a>
     <a class="menu__item" href="#guide" data-menu-close>راهنمای خرید</a>
-    <a class="menu__item" href="#about" data-menu-close>درباره ما</a>
+
+    <button class="menu__item" type="button" data-toggle="about" aria-expanded="false" aria-controls="menu-about">
+      درباره ما
+      <span class="menu__chev" aria-hidden="true"><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5 6 6.5l5-5"/></svg></span>
+    </button>
+    <div class="menu__sub" id="menu-about" hidden>
+      <p class="menu__text" data-address></p>
+      <p class="menu__text" data-hours></p>
+      <a class="menu__row" href="#about" data-menu-close><span>درباره فروشگاه</span><strong>بازکردن</strong></a>
+    </div>
 
     <button class="menu__item" type="button" data-toggle="contact" aria-expanded="false" aria-controls="menu-contact">
       تماس
@@ -74,12 +83,7 @@
     <div class="menu__sub" id="menu-contact" hidden>
       <a class="menu__row" data-tel><span>تلفن</span><strong data-phone-text></strong></a>
       <a class="menu__row" data-wa="سلام، از سایت پیام می‌دهم."><span>واتساپ</span><strong>پیام</strong></a>
-    </div>
-
-    <div class="menu__foot">
-      <a href="qr.html"><span>کیو آر کد</span><strong>بازکردن</strong></a>
-      <p data-address></p>
-      <p data-hours></p>
+      <a class="menu__row" href="qr.html"><span>کیو آر کد</span><strong>بازکردن</strong></a>
     </div>
   </aside>
 </div>
@@ -408,8 +412,8 @@
   </a>
 </nav>
 
-<script src="designs.js?v=7"></script>
-<script src="shop.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="designs.js?v=8"></script>
+<script src="shop.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
