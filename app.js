@@ -777,6 +777,42 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !menu.hidden) closeMenu();
 });
 
+/* ---------- hero mosaic: یک کاشی برای هر برند ---------- */
+const BRAND_TEX = {
+  firouzeh: 'tex-marble',
+  negar: 'tex-trav',
+  zohreh: 'tex-pearl',
+  pars: 'tex-concrete',
+  swt: 'tex-marble-dark',
+  paranda: 'tex-sand',
+  besli: 'tex-slate'
+};
+
+function renderHeroMosaic() {
+  const box = document.getElementById('mosaic');
+  if (!box) return;
+
+  box.innerHTML = BRANDS.map((b) => {
+    /* اگر برای آن برند عکس محصول داشتیم، همان عکس؛ وگرنه کاشی گرافیکی */
+    const photo = ITEMS.find((it) => it.brand === b.id && it.image);
+
+    if (photo) {
+      return (
+        '<span class="tile tile--photo">' +
+          '<img src="' + photo.image + '" alt="کاشی ' + b.label + '" loading="lazy">' +
+          '<span class="tile__name">' + b.label + '</span>' +
+        '</span>'
+      );
+    }
+
+    return (
+      '<span class="tile tex ' + (BRAND_TEX[b.id] || 'tex-marble') + '">' +
+        '<span class="tile__name">' + b.label + '</span>' +
+      '</span>'
+    );
+  }).join('');
+}
+
 /* ---------- bindings ---------- */
 function bindContacts() {
   document.querySelectorAll('[data-tel]').forEach((a) => {
@@ -820,6 +856,7 @@ if (inventoryNote) {
 
 bindContacts();
 applySiteMeta();
+renderHeroMosaic();
 renderBrandsNav();
 renderAll();
 renderSizes();
