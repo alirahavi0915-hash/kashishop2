@@ -780,14 +780,14 @@ document.addEventListener('keydown', (e) => {
 /* ---------- hero mosaic: ۹ کاشی، فعلاً عکس‌های فیروزه ---------- */
 const HERO_PHOTOS = [
   'images/firouzeh-120x40-matte.jpg',
+  'images/firouzeh-120x60-matte.jpg',
   'images/firouzeh-120x40-matte-2.jpg',
+  'images/firouzeh-20x120-matte.jpg',
+  'images/firouzeh-75x75-matte.png',
   'images/firouzeh-120x40-matte-3.jpg',
   'images/firouzeh-120x40-matte-4.jpg',
   'images/firouzeh-120x40-matte-5.jpg',
-  'images/firouzeh-120x40-matte-6.jpg',
-  'images/firouzeh-120x40-matte-7.jpg',
-  'images/firouzeh-120x60-matte.jpg',
-  'images/firouzeh-20x120-matte.jpg'
+  'images/firouzeh-120x40-matte-6.jpg'
 ];
 
 function renderHeroMosaic() {
