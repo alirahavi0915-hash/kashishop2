@@ -173,6 +173,15 @@ p{margin:0}
 .menu__foot a strong{font-weight:600;color:var(--ink-2)}
 .menu__foot a:hover strong{color:var(--accent)}
 .menu__foot p{margin:0;padding:.25rem .1rem;font-size:.8rem;line-height:1.8;color:var(--muted)}
+.menu__row{
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  padding:.55rem .1rem;border-bottom:1px solid rgba(221,229,239,.7);
+  font-size:.9rem;
+}
+.menu__row:last-child{border-bottom:0}
+.menu__row span{color:var(--muted);font-size:.82rem}
+.menu__row strong{font-weight:600;color:var(--ink-2)}
+.menu__row:hover strong{color:var(--accent)}
 
 /* نوار ابعاد انتخاب‌شده بالای محصولات */
 .size-bar{
