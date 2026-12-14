@@ -777,40 +777,28 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !menu.hidden) closeMenu();
 });
 
-/* ---------- hero mosaic: یک کاشی برای هر برند ---------- */
-const BRAND_TEX = {
-  firouzeh: 'tex-marble',
-  negar: 'tex-trav',
-  zohreh: 'tex-pearl',
-  pars: 'tex-concrete',
-  swt: 'tex-marble-dark',
-  paranda: 'tex-sand',
-  besli: 'tex-slate'
-};
+/* ---------- hero mosaic: ۹ کاشی، فعلاً عکس‌های فیروزه ---------- */
+const HERO_PHOTOS = [
+  'images/firouzeh-120x40-matte.jpg',
+  'images/firouzeh-120x40-matte-2.jpg',
+  'images/firouzeh-120x40-matte-3.jpg',
+  'images/firouzeh-120x40-matte-4.jpg',
+  'images/firouzeh-120x40-matte-5.jpg',
+  'images/firouzeh-120x40-matte-6.jpg',
+  'images/firouzeh-120x40-matte-7.jpg',
+  'images/firouzeh-120x60-matte.jpg',
+  'images/firouzeh-20x120-matte.jpg'
+];
 
 function renderHeroMosaic() {
   const box = document.getElementById('mosaic');
   if (!box) return;
 
-  box.innerHTML = BRANDS.map((b) => {
-    /* اگر برای آن برند عکس محصول داشتیم، همان عکس؛ وگرنه کاشی گرافیکی */
-    const photo = ITEMS.find((it) => it.brand === b.id && it.image);
-
-    if (photo) {
-      return (
-        '<span class="tile tile--photo">' +
-          '<img src="' + photo.image + '" alt="کاشی ' + b.label + '" loading="lazy">' +
-          '<span class="tile__name">' + b.label + '</span>' +
-        '</span>'
-      );
-    }
-
-    return (
-      '<span class="tile tex ' + (BRAND_TEX[b.id] || 'tex-marble') + '">' +
-        '<span class="tile__name">' + b.label + '</span>' +
-      '</span>'
-    );
-  }).join('');
+  box.innerHTML = HERO_PHOTOS.map((src) =>
+    '<span class="tile tile--photo">' +
+      '<img src="' + src + '" alt="" loading="lazy">' +
+    '</span>'
+  ).join('');
 }
 
 /* ---------- bindings ---------- */
