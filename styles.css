@@ -563,11 +563,11 @@ td:nth-child(4),td:nth-child(5),td:nth-child(6){font-variant-numeric:tabular-num
   box-shadow:inset 0 -1px 0 var(--line);
   font-size:.72rem;line-height:1.45;
 }
-/* ستون‌های جدول یکی در میان سفید و آبی روشن */
-.sizes-table th:nth-child(odd),.sizes-table td:nth-child(odd){background:var(--card)}
-.sizes-table th:nth-child(even),.sizes-table td:nth-child(even){background:var(--accent-soft)}
-.sizes-table tbody tr:hover td{background:#d3e3f6}
-.sizes-table td:first-child{font-weight:600;white-space:nowrap}
+/* جدول ساده با زمینه‌ی سفید و نوشته‌های آبی */
+.sizes-table thead th{color:var(--accent-dark)}
+.sizes-table td{color:var(--accent-dark);font-weight:600}
+.sizes-table tbody tr:hover td{background:var(--accent-soft)}
+.sizes-table td:first-child{font-weight:700;white-space:nowrap}
 .table-scroll::-webkit-scrollbar{width:8px;height:8px}
 .table-scroll::-webkit-scrollbar-thumb{background:#c9d6e6;border-radius:99px}
 
