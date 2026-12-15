@@ -397,11 +397,42 @@ window.addEventListener('hashchange', () => {
   activeFinish = 'all';
   renderAll();
 
-  /* فقط وقتی صفحه‌ی یک برند باز شده، به محصولات برگرد؛
-     نه اینکه هر تغییر آدرس (مثل #projects) کاربر را به «همه برندها» ببرد. */
-  if (routeBrand()) {
-    const section = document.getElementById('products');
-    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const id = location.hash.replace(/^#/, '');
+
+  /* آدرس صفحه‌ی یک برند: به بخش محصولات بیا */
+  if (id.startsWith('/')) {
+    if (routeBrand()) {
+      const section = document.getElementById('products');
+      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    return;
+  }
+
+  /* لینک‌های داخل صفحه: بعد از بازسازی صفحه به بخش خودش برو */
+  const section = id && document.getElementById(id);
+  if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+/* لینک‌های داخل صفحه (مثل «راهنمای لعاب») را خودمان مدیریت می‌کنیم تا
+   با عوض شدن تعداد محصولات (همه‌ی برندها) همان بار اول به بخش درست برود */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+
+  const href = a.getAttribute('href');
+  if (!href || href.startsWith('#/')) return;
+
+  const id = href.slice(1);
+  if (!id || !document.getElementById(id)) return;
+
+  e.preventDefault();
+  if (a.closest('#menu')) closeMenu();
+
+  if (location.hash !== '#' + id) {
+    location.hash = id;
+  } else {
+    renderAll();
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 });
 
