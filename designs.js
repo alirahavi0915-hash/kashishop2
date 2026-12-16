@@ -136,5 +136,10 @@ const DESIGNS = [
   [60, 120, 'برنچ', 'BRANCH DARK GRAY', 'طوسی تیره', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/1d3ce83237853157171527f5c4e42e4b.jpg'],
   [60, 120, 'برنادو', 'BERNADO GRAY', 'طوسی', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/99a24113d2c5a4bbaa72fc5f2aad01e4.png'],
   [75, 75, 'برنچ آبی و نقره‌ای', 'BRANCH SILVER & BLUE', 'آبی نقره ای', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/6cd2fa765115be826be2b4a9f9b6e120.jpg'],
-  [75, 75, 'ساتواریو', 'SATVARIO', 'طوسی', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/888a1468d0edefe64381e479b9c358bd.jpg']
+  [75, 75, 'ساتواریو', 'SATVARIO', 'طوسی', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/888a1468d0edefe64381e479b9c358bd.jpg'],
+
+  /* ---------- برنادو طوسی روشن و تیره؛ روی سایت فیروزه فقط ۸۰×۱۲۰ هستند،
+     به‌خواست فروشگاه در دسته‌ی ۱۲۰×۶۰ گذاشته شدند ---------- */
+  [60, 120, 'برنادو طوسی روشن', 'BERNADO LIGHT GRAY', 'طوسی روشن', 'matte', 'images/firouzeh-120x60-matte-bernado-light-gray.jpg'],
+  [60, 120, 'برنادو طوسی تیره', 'BERNADO DARK GRAY', 'طوسی تیره', 'matte', 'images/firouzeh-120x60-matte-bernado-dark-gray.jpg']
 ];

@@ -122,7 +122,7 @@ DESIGNS.forEach(([w, h, modelFa, model, colour, finish, file]) => {
   INVENTORY.push({
     brand: 'firouzeh', w: ow, h: oh, finish, colour, model, modelFa,
     carton: DEFAULT_CARTON[ow + 'x' + oh] || 1.44,
-    image: /^https?:/.test(file) ? file : DESIGN_BASE + file
+    image: /^(https?:|images\/)/.test(file) ? file : DESIGN_BASE + file
   });
 });
 
