@@ -613,7 +613,7 @@ function applySiteMeta() {
     el.setAttribute('content', url);
   });
   document.querySelectorAll('meta[property="og:image"]').forEach((el) => {
-    el.setAttribute('content', url + 'images/firouzeh-120x60-matte.jpg');
+    el.setAttribute('content', url + 'images/og.jpg');
   });
 }
 
