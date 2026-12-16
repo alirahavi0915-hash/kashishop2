@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="کاشی و سرامیک و گرانیت راهوی زاده">
+  <defs>
+    <linearGradient id="tile1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b6ec4"/>
+      <stop offset="1" stop-color="#1c5aa8"/>
+    </linearGradient>
+    <linearGradient id="tile2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f60b4"/>
+      <stop offset="1" stop-color="#123f75"/>
+    </linearGradient>
+    <linearGradient id="tile3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123f75"/>
+      <stop offset="1" stop-color="#0c2b52"/>
+    </linearGradient>
+    <linearGradient id="tile4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2872c6"/>
+      <stop offset="1" stop-color="#1c5aa8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- four glazed tiles, one slightly turned -->
+  <rect x="10" y="10" width="114" height="114" rx="20" fill="url(#tile1)"/>
+  <path d="M20 88 C44 70 58 84 78 56 S99 34 112 22" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M16 46 C32 54 44 42 58 50" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M54 116 C64 96 80 100 92 73" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.6" stroke-linecap="round"/>
+
+  <g transform="rotate(8 193 57)">
+    <rect x="136" y="0" width="114" height="114" rx="20" fill="url(#tile2)"/>
+    <path d="M146 78 C168 60 182 76 202 46 S222 24 240 12" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+    <path d="M150 106 C168 88 184 96 200 66" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M182 8 C194 26 210 22 224 40" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <rect x="10" y="132" width="114" height="114" rx="20" fill="url(#tile3)"/>
+  <path d="M16 198 C34 180 48 192 66 166 S88 146 112 138" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+  <path d="M28 240 C50 222 68 226 84 202" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M80 136 C86 158 102 162 112 184" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2.6" stroke-linecap="round"/>
+
+  <rect x="132" y="132" width="114" height="114" rx="20" fill="url(#tile4)"/>
+  <path d="M142 222 C158 200 174 208 190 180 S210 158 228 148" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+  <path d="M142 168 C158 162 170 176 186 160" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M198 238 C212 220 224 214 240 214" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
