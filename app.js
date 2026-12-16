@@ -173,7 +173,10 @@ function usageOf(it) {
 /* نام طرح با رنگش، تا دو طرح هم‌نام قاطی نشوند */
 function designName(it) {
   if (!it.modelFa) return '';
-  return it.colour && !it.modelFa.includes(it.colour) ? it.modelFa + ' ' + it.colour : it.modelFa;
+  const name = it.modelFa;
+  const colour = it.colour || '';
+  const flat = (s) => s.replace(/\u200c/g, ' ');
+  return colour && !flat(name).includes(flat(colour)) ? name + ' ' + colour : name;
 }
 
 /* نام کامل محصول: برند + نام طرح + ابعاد و لعاب */
