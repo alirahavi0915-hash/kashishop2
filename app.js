@@ -663,8 +663,16 @@ function calcSearchText(it) {
 }
 
 function renderCalcOptions() {
-  const q = normFa(calcSearch ? calcSearch.value : '');
-  const list = q ? ITEMS.filter((it) => normFa(calcSearchText(it)).includes(q)) : ITEMS;
+  /* هر کلمهی جستجو جدا بررسی میشود؛ مثلاً «۱۲۰×۶۰ زهره» */
+  const words = calcSearch
+    ? String(calcSearch.value).trim().split(/\s+/).map(normFa).filter(Boolean)
+    : [];
+  const list = words.length
+    ? ITEMS.filter((it) => {
+        const hay = normFa(calcSearchText(it));
+        return words.every((w) => hay.includes(w));
+      })
+    : ITEMS;
 
   if (!list.length) {
     calcItem.innerHTML = '<option value="">طرحی با این نام پیدا نشد</option>';
