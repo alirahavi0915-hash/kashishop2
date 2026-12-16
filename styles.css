@@ -537,6 +537,9 @@ p{margin:0}
   padding:.55rem .7rem;width:100%;background:var(--bg);
   border:1px solid var(--line);border-radius:10px;
 }
+.calc input[type="search"]{margin-bottom:.45rem}
+.calc input[type="search"]::placeholder{font-weight:400;font-size:.84rem;color:var(--muted)}
+.calc input[type="search"]::-webkit-search-cancel-button{cursor:pointer}
 .calc input:focus,.calc select:focus{
   outline:2px solid rgba(28,90,168,.35);outline-offset:1px;border-color:var(--accent);
 }

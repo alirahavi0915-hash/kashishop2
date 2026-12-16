@@ -619,6 +619,7 @@ function applySiteMeta() {
 
 /* ---------- calculator ---------- */
 const calcItem = document.getElementById('calc-item');
+const calcSearch = document.getElementById('calc-search');
 const calcP = document.getElementById('calc-p');
 const calcH = document.getElementById('calc-h');
 const calcOut = document.getElementById('calc-out');
@@ -635,14 +636,47 @@ function toNum(value) {
   return isNaN(n) || n < 0 ? 0 : n;
 }
 
+/* جستجو در مدل کاشی: نام طرح، برند، ابعاد، لعاب و نام انگلیسی */
+function normFa(value) {
+  return String(value)
+    .replace(/[يى]/g, 'ی')
+    .replace(/ك/g, 'ک')
+    .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[×xX*]/g, 'x')
+    .replace(/\s+/g, '')
+    .toLowerCase();
+}
+
+function calcOptionText(it) {
+  return (
+    BRAND_LABEL[it.brand] + (designName(it) ? ' ' + designName(it) : '') + ' ' +
+    sizeLabel(it) + ' ' + FINISH_LABEL[it.finish] +
+    ' — کارتن ' + faDec(it.carton) + ' متر'
+  );
+}
+
+function calcSearchText(it) {
+  return (
+    (designName(it) || '') + ' ' + (it.model || '') + ' ' + (it.colour || '') + ' ' +
+    BRAND_LABEL[it.brand] + ' ' + sizeLabel(it) + ' ' + FINISH_LABEL[it.finish]
+  );
+}
+
 function renderCalcOptions() {
-  calcItem.innerHTML = ITEMS.map((it) =>
-    '<option value="' + it.id + '">' +
-      BRAND_LABEL[it.brand] + (designName(it) ? ' ' + designName(it) : '') + ' ' +
-      sizeLabel(it) + ' ' + FINISH_LABEL[it.finish] +
-      ' — کارتن ' + faDec(it.carton) + ' متر' +
-    '</option>'
+  const q = normFa(calcSearch ? calcSearch.value : '');
+  const list = q ? ITEMS.filter((it) => normFa(calcSearchText(it)).includes(q)) : ITEMS;
+
+  if (!list.length) {
+    calcItem.innerHTML = '<option value="">طرحی با این نام پیدا نشد</option>';
+    return;
+  }
+
+  const current = calcItem.value;
+  calcItem.innerHTML = list.map((it) =>
+    '<option value="' + it.id + '">' + calcOptionText(it) + '</option>'
   ).join('');
+
+  if (list.some((it) => it.id === current)) calcItem.value = current;
 }
 
 function runCalc() {
@@ -686,6 +720,12 @@ function bindCalc() {
     el.addEventListener('input', runCalc);
     el.addEventListener('change', runCalc);
   });
+  if (calcSearch) {
+    calcSearch.addEventListener('input', () => {
+      renderCalcOptions();
+      runCalc();
+    });
+  }
   renderCalcOptions();
   runCalc();
 }

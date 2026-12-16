@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -215,10 +215,11 @@
             برای کفِ تنها، متراژ کف را در کادر دوره بنویسید و ارتفاع را ۱ بگذارید.
           </p>
 
-          <label class="calc__field calc__field--wide">
-            <span>مدل کاشی</span>
-            <select id="calc-item"></select>
-          </label>
+          <div class="calc__field calc__field--wide">
+            <span id="calc-search-label">مدل کاشی</span>
+            <input id="calc-search" type="search" placeholder="جستجوی نام طرح، برند یا ابعاد (مثلاً مگنوم یا ۱۲۰×۶۰)" autocomplete="off" aria-labelledby="calc-search-label">
+            <select id="calc-item" aria-label="مدل کاشی"></select>
+          </div>
 
           <dl class="calc__out" id="calc-out"></dl>
 
@@ -417,8 +418,8 @@
   </a>
 </nav>
 
-<script src="designs.js?v=14"></script>
-<script src="shop.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="designs.js?v=15"></script>
+<script src="shop.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>
