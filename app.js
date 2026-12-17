@@ -82,10 +82,6 @@ const INVENTORY = [
   { brand: 'zohreh',   w: 120, h: 60,  finish: 'nano',  carton: 1.44 },
   { brand: 'zohreh',   w: 80,  h: 80,  finish: 'nano',  carton: 1.92 },
   { brand: 'zohreh',   w: 100, h: 100, finish: 'nano',  carton: 2 },
-  { brand: 'pars',     w: 100, h: 100, finish: 'matte', carton: 2 },
-  { brand: 'pars',     w: 120, h: 120, finish: 'nano',  carton: 1.44 },
-  { brand: 'pars',     w: 100, h: 200, finish: 'nano',  carton: 2 },
-  { brand: 'pars',     w: 100, h: 200, finish: 'matte', carton: 2 },
   { brand: 'swt',      w: 100, h: 100, finish: 'nano',  carton: 2 },
   { brand: 'swt',      w: 100, h: 100, finish: 'matte', carton: 2 },
   { brand: 'swt',      w: 80,  h: 80,  finish: 'matte', carton: 1.92 },
@@ -99,7 +95,10 @@ const DEFAULT_CARTON = {
   '20x120': 1.38,
   '120x40': 1.44,
   '120x60': 1.44,
-  '75x75': 1.64
+  '75x75': 1.64,
+  '100x100': 2,
+  '120x120': 1.44,
+  '100x200': 2
 };
 
 const OWN_ROWS = INVENTORY.length;
@@ -125,6 +124,28 @@ DESIGNS.forEach(([w, h, modelFa, model, colour, finish, file]) => {
     image: /^(https?:|images\/)/.test(file) ? file : DESIGN_BASE + file
   });
 });
+
+/* طرح‌های برند پارس (pars-designs.js) — هر محصول برای هر ابعاد و لعابش */
+if (typeof PARS_PRODUCTS !== 'undefined') {
+  PARS_PRODUCTS.forEach((p) => {
+    const faces = p.faces.map((f) => encodeURI(PARS_BASE + f));
+
+    p.sizes.forEach((sz) => {
+      const [w, h] = sz.split('x').map(Number);
+
+      p.finishes.forEach((finish) => {
+        INVENTORY.push({
+          brand: 'pars', w, h, finish,
+          colour: p.colour || '',
+          model: p.model, modelFa: p.modelFa,
+          carton: DEFAULT_CARTON[sz] || 2,
+          image: faces[0],
+          images: faces
+        });
+      });
+    });
+  });
+}
 
 /* ترتیب نمایش ابعاد در جدول */
 const SIZE_ORDER = ['20x120', '120x40', '120x60', '75x75', '80x80', '100x100', '120x120', '100x200'];
