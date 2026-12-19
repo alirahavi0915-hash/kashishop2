@@ -81,7 +81,6 @@ const INVENTORY = [
   { brand: 'negar',    w: 120, h: 60,  finish: 'matte', carton: 1.44 },
   { brand: 'zohreh',   w: 120, h: 60,  finish: 'nano',  carton: 1.44 },
   { brand: 'zohreh',   w: 80,  h: 80,  finish: 'nano',  carton: 1.92 },
-  { brand: 'swt',      w: 100, h: 100, finish: 'nano',  carton: 2 },
   { brand: 'swt',      w: 80,  h: 80,  finish: 'matte', carton: 1.92 },
   { brand: 'paranda',  w: 120, h: 60,  finish: 'nano',  carton: 2.16 },
   { brand: 'besli',    w: 120, h: 60,  finish: 'nano',  carton: 2.16 }
