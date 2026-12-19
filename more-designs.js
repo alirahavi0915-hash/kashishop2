@@ -104,5 +104,32 @@ const MORE_PRODUCTS = [
     faces: [
       'https://www.tileiran.co/images/shopimages/upload/thumbnails/500x500f/tokas_bezh.jpg',
       'https://www.tileiran.co/images/shopimages/upload/thumbnails/500x500f/tokas_bezhmodel_1827244621.jpg'
+    ] },
+
+  /* ---------- SWT ۳۰×۳۰ مات (متراژ کارتن: ۱٫۵۳ متر، ۱۷ عدد) ---------- */
+  { brand: 'swt', modelFa: 'آرو', model: 'ARO', colour: '', sizes: ['30x30'], finishes: ['matte'],
+    faces: [
+      'https://www.tileiran.co/images/shopimages/upload/aro.jpg',
+      'https://www.tileiran.co/images/shopimages/upload/aromodel.jpg'
+    ] },
+  { brand: 'swt', modelFa: 'تاش', model: 'TUSH', colour: '', sizes: ['30x30'], finishes: ['matte'],
+    faces: [
+      'https://www.tileiran.co/images/shopimages/upload/tush.jpg',
+      'https://www.tileiran.co/images/shopimages/upload/tushmodel.jpg'
+    ] },
+  { brand: 'swt', modelFa: 'ویک', model: 'WEEK', colour: '', sizes: ['30x30'], finishes: ['matte'],
+    faces: [
+      'https://www.tileiran.co/images/shopimages/upload/week.jpg',
+      'https://www.tileiran.co/images/shopimages/upload/weekmodel.jpg'
+    ] },
+  { brand: 'swt', modelFa: 'سمنت بژ', model: 'CEMENT BEIGE', colour: '', sizes: ['30x30'], finishes: ['matte'],
+    faces: [
+      'https://www.tileiran.co/images/shopimages/upload/cement_bezh_961512553.jpg',
+      'https://www.tileiran.co/images/shopimages/upload/cement_bezhmodel_1060649153.jpg'
+    ] },
+  { brand: 'swt', modelFa: 'سمنت طوسی', model: 'CEMENT GRAY', colour: '', sizes: ['30x30'], finishes: ['matte'],
+    faces: [
+      'https://www.tileiran.co/images/shopimages/upload/cement_gray_1556558666.jpg',
+      'https://www.tileiran.co/images/shopimages/upload/cement_graymoel.jpg'
     ] }
 ];

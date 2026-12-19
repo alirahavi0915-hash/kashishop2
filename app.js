@@ -89,6 +89,7 @@ const INVENTORY = [
 /* طرح‌های کارخانه‌ی فیروزه (designs.js) — همه به‌جز ۶۰×۶۰ و ۸۰×۱۲۰.
    متراژ کارتن پیش‌فرض است تا فروشگاه خودش اصلاح کند. */
 const DEFAULT_CARTON = {
+  '30x30': 1.53,
   '20x120': 1.38,
   '120x40': 1.44,
   '120x60': 1.44,
@@ -167,7 +168,7 @@ if (typeof MORE_PRODUCTS !== 'undefined') {
 }
 
 /* ترتیب نمایش ابعاد در جدول */
-const SIZE_ORDER = ['20x120', '120x40', '120x60', '75x75', '80x80', '100x100', '120x120', '100x200'];
+const SIZE_ORDER = ['30x30', '20x120', '120x40', '120x60', '75x75', '80x80', '100x100', '120x120', '100x200'];
 
 /* ---------- helpers ---------- */
 const faNum = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -389,7 +390,7 @@ function renderBrandPage(brand) {
     brandPage.hidden = true;
     productsHead.hidden = false;
     brandsNav.hidden = false;
-    document.title = 'کاشی و سرامیک و گرانیت راهوی زاده | کاشی و سرامیک کف ۶۰×۱۲۰ تا ۱۰۰×۲۰۰';
+    document.title = 'کاشی و سرامیک و گرانیت راهوی زاده | کاشی و سرامیک کف ۳۰×۳۰ تا ۱۰۰×۲۰۰';
     return;
   }
 
