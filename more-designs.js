@@ -70,8 +70,6 @@ const MORE_PRODUCTS = [
     ] },
 
   /* ---------- SWT ۱۰۰×۱۰۰ پولیش (کاتالوگ ۱۴۰۴/۰۳/۱۰) ---------- */
-  { brand: 'swt', modelFa: 'گرانیت 10P2379', model: '10P2379', colour: '', sizes: ['100x100'], finishes: ['nano'],
-    faces: ['images/swt-100x100-polish-10p2379.jpg'] },
   { brand: 'swt', modelFa: 'داریک طوسی', model: 'DAREK GRAY', colour: '', sizes: ['100x100'], finishes: ['nano'],
     faces: [
       'https://www.tileiran.co/images/shopimages/upload/thumbnails/500x500f/darek_gray.jpg',
