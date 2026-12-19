@@ -81,9 +81,7 @@ const INVENTORY = [
   { brand: 'negar',    w: 120, h: 60,  finish: 'matte', carton: 1.44 },
   { brand: 'zohreh',   w: 120, h: 60,  finish: 'nano',  carton: 1.44 },
   { brand: 'zohreh',   w: 80,  h: 80,  finish: 'nano',  carton: 1.92 },
-  { brand: 'zohreh',   w: 100, h: 100, finish: 'nano',  carton: 2 },
   { brand: 'swt',      w: 100, h: 100, finish: 'nano',  carton: 2 },
-  { brand: 'swt',      w: 100, h: 100, finish: 'matte', carton: 2 },
   { brand: 'swt',      w: 80,  h: 80,  finish: 'matte', carton: 1.92 },
   { brand: 'paranda',  w: 120, h: 60,  finish: 'nano',  carton: 2.16 },
   { brand: 'besli',    w: 120, h: 60,  finish: 'nano',  carton: 2.16 }
@@ -136,6 +134,28 @@ if (typeof PARS_PRODUCTS !== 'undefined') {
       p.finishes.forEach((finish) => {
         INVENTORY.push({
           brand: 'pars', w, h, finish,
+          colour: p.colour || '',
+          model: p.model, modelFa: p.modelFa,
+          carton: DEFAULT_CARTON[sz] || 2,
+          image: faces[0],
+          images: faces
+        });
+      });
+    });
+  });
+}
+
+/* طرح‌های زهره و SWT (more-designs.js) */
+if (typeof MORE_PRODUCTS !== 'undefined') {
+  MORE_PRODUCTS.forEach((p) => {
+    const faces = p.faces.map((f) => encodeURI(f));
+
+    p.sizes.forEach((sz) => {
+      const [w, h] = sz.split('x').map(Number);
+
+      p.finishes.forEach((finish) => {
+        INVENTORY.push({
+          brand: p.brand, w, h, finish,
           colour: p.colour || '',
           model: p.model, modelFa: p.modelFa,
           carton: DEFAULT_CARTON[sz] || 2,
