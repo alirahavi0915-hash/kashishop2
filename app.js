@@ -78,7 +78,6 @@ const INVENTORY = [
   { brand: 'firouzeh', w: 120, h: 60,  finish: 'matte', carton: 1.44, model: 'CLAY', modelFa: 'کلای', image: 'images/firouzeh-120x60-matte.jpg' },
   { brand: 'firouzeh', w: 75,  h: 75,  finish: 'matte', carton: 1.64, pcs: 3, model: 'DAKOTA', modelFa: 'داکوتا', image: 'images/firouzeh-75x75-matte.png' },
   { brand: 'firouzeh', w: 75,  h: 75,  finish: 'gloss', carton: 1.68 },
-  { brand: 'negar',    w: 120, h: 60,  finish: 'matte', carton: 1.44 },
   { brand: 'zohreh',   w: 120, h: 60,  finish: 'nano',  carton: 1.44 },
   { brand: 'zohreh',   w: 80,  h: 80,  finish: 'nano',  carton: 1.92 },
   { brand: 'swt',      w: 80,  h: 80,  finish: 'matte', carton: 1.92 },
@@ -161,6 +160,26 @@ if (typeof MORE_PRODUCTS !== 'undefined') {
           carton: DEFAULT_CARTON[sz] || 2,
           image: faces[0],
           images: faces
+        });
+      });
+    });
+  });
+}
+
+/* طرح‌های نگار (negar-designs.js) */
+if (typeof NEGAR_PRODUCTS !== 'undefined') {
+  NEGAR_PRODUCTS.forEach((p) => {
+    p.sizes.forEach((sz) => {
+      const [w, h] = sz.split('x').map(Number);
+
+      p.finishes.forEach((finish) => {
+        INVENTORY.push({
+          brand: 'negar', w, h, finish,
+          colour: p.colour || '',
+          model: p.model, modelFa: p.modelFa,
+          carton: DEFAULT_CARTON[sz] || 1.44,
+          image: p.faces[0],
+          images: p.faces
         });
       });
     });
