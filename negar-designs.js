@@ -137,18 +137,18 @@ const NEGAR_PRODUCTS = [
     ] },
   { brand: 'negar', modelFa: 'دونای طوسی تیره', model: 'DUNAY DARK', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
-      'https://media.negartile.com/Dunay-Dark_F1.120.jpg',
-      'https://media.negartile.com/Dunay-Dark_F2.120.jpg',
-      'https://media.negartile.com/Dunay-Dark_F3.120.jpg',
+      'https://negartile.com/wp-content/uploads/Dunay-Dark_F1.120.jpg',
+      'https://negartile.com/wp-content/uploads/Dunay-Dark_F2.120.jpg',
+      'https://negartile.com/wp-content/uploads/Dunay-Dark_F3.120.jpg',
       'https://negartile.com/wp-content/uploads/Dunay-Light-Dark.jpg'
     ] },
   { brand: 'negar', modelFa: 'رافیا استخوانی', model: 'RAFIA BONE', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
-      'https://media.negartile.com/Rafia-Bone_F1-scaled.jpg',
-      'https://media.negartile.com/Rafia-Bone_F2-scaled.jpg',
-      'https://media.negartile.com/Rafia-Bone_F3-scaled.jpg',
-      'https://media.negartile.com/Rafia-Bone_F4-scaled.jpg',
-      'https://media.negartile.com/Rafia-Bone-1.jpg'
+      'https://negartile.com/wp-content/uploads/Rafia-Bone_F1-scaled.jpg',
+      'https://negartile.com/wp-content/uploads/Rafia-Bone_F2-scaled.jpg',
+      'https://negartile.com/wp-content/uploads/Rafia-Bone_F3-scaled.jpg',
+      'https://negartile.com/wp-content/uploads/Rafia-Bone_F4-scaled.jpg',
+      'https://negartile.com/wp-content/uploads/Rafia-Bone-1.jpg'
     ] },
   { brand: 'negar', modelFa: 'رافیا طوسی روشن', model: 'RAFIA LIGHT GRAY', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
@@ -168,89 +168,89 @@ const NEGAR_PRODUCTS = [
   { brand: 'negar', modelFa: 'سامانتا کرمی', model: 'SAMANTA CREAM', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
       'https://negartile.com/wp-content/uploads/Samanta-Cream-F1.jpg',
-      'https://media.negartile.com/Samanta-Cream-F2.jpg',
-      'https://media.negartile.com/Samanta-Cream-F3.jpg',
-      'https://media.negartile.com/Samanta-Cream-F4.jpg',
-      'https://media.negartile.com/Samanta-Cream-1.jpg'
+      'https://negartile.com/wp-content/uploads/Samanta-Cream-F2.jpg',
+      'https://negartile.com/wp-content/uploads/Samanta-Cream-F3.jpg',
+      'https://negartile.com/wp-content/uploads/Samanta-Cream-F4.jpg',
+      'https://negartile.com/wp-content/uploads/Samanta-Cream-1.jpg'
     ] },
   { brand: 'negar', modelFa: 'فندی طوسی', model: 'FENDY GRAY', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
       'https://negartile.com/wp-content/uploads/Fendy-Light-Gray_F1.jpg',
-      'https://media.negartile.com/Fendy-Light-Gray_F2.jpg',
-      'https://media.negartile.com/Fendy-Light-Gray_F3.jpg'
+      'https://negartile.com/wp-content/uploads/Fendy-Light-Gray_F2.jpg',
+      'https://negartile.com/wp-content/uploads/Fendy-Light-Gray_F3.jpg'
     ] },
   { brand: 'negar', modelFa: 'کارن آبی', model: 'KAREN BLUE', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
-      'https://media.negartile.com/Matte-Blue-Karen_F1.jpg',
-      'https://media.negartile.com/Karen-Blue-1.jpg'
+      'https://negartile.com/wp-content/uploads/Matte-Blue-Karen_F1.jpg',
+      'https://negartile.com/wp-content/uploads/Karen-Blue-1.jpg'
     ] },
   { brand: 'negar', modelFa: 'کارن آبی', model: 'KAREN BLUE', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
-      'https://media.negartile.com/Matte-Blue-Karen_F1.jpg',
-      'https://media.negartile.com/Karen-Blue-1.jpg'
+      'https://negartile.com/wp-content/uploads/Matte-Blue-Karen_F1.jpg',
+      'https://negartile.com/wp-content/uploads/Karen-Blue-1.jpg'
     ] },
   { brand: 'negar', modelFa: 'کارن سفید', model: 'KAREN WHITE', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
-      'https://media.negartile.com/Matte-White-Karen_F1.jpg',
-      'https://media.negartile.com/Karen-1.jpg'
+      'https://negartile.com/wp-content/uploads/Matte-White-Karen_F1.jpg',
+      'https://negartile.com/wp-content/uploads/Karen-1.jpg'
     ] },
   { brand: 'negar', modelFa: 'کارن طوسی', model: 'KAREN GRAY', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
-      'https://media.negartile.com/Matte-Grey-Karen_F1.jpg',
-      'https://media.negartile.com/Karen-1.jpg'
+      'https://negartile.com/wp-content/uploads/Matte-Grey-Karen_F1.jpg',
+      'https://negartile.com/wp-content/uploads/Karen-1.jpg'
     ] },
   { brand: 'negar', modelFa: 'کارن قهوه‌ای', model: 'KAREN BROWN', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
       'https://negartile.com/wp-content/uploads/Matte-Brown-Karen_F1.jpg',
-      'https://media.negartile.com/Karen-Brown-1.jpg'
+      'https://negartile.com/wp-content/uploads/Karen-Brown-1.jpg'
     ] },
   { brand: 'negar', modelFa: 'کریستال گلد بژ', model: 'CRYSTAL GOLD', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
-      'https://media.negartile.com/Crystal-F1-1-1.jpg',
-      'https://media.negartile.com/Crystal-F2-1-1.jpg',
-      'https://media.negartile.com/Crystal-F3-1-1.jpg',
-      'https://media.negartile.com/Crystal-F4-1-1.jpg'
+      'https://negartile.com/wp-content/uploads/Crystal-F1-1-1.jpg',
+      'https://negartile.com/wp-content/uploads/Crystal-F2-1-1.jpg',
+      'https://negartile.com/wp-content/uploads/Crystal-F3-1-1.jpg',
+      'https://negartile.com/wp-content/uploads/Crystal-F4-1-1.jpg'
     ] },
   { brand: 'negar', modelFa: 'کلرادو سفید', model: 'KOLORADO WHITE', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
-      'https://media.negartile.com/Kolorado_F1-scaled.jpg',
-      'https://media.negartile.com/Kolorado_F2-scaled.jpg',
-      'https://media.negartile.com/Kolorado_F3-scaled.jpg',
-      'https://media.negartile.com/Kolorado_F4-scaled.jpg'
+      'https://negartile.com/wp-content/uploads/Kolorado_F1-scaled.jpg',
+      'https://negartile.com/wp-content/uploads/Kolorado_F2-scaled.jpg',
+      'https://negartile.com/wp-content/uploads/Kolorado_F3-scaled.jpg',
+      'https://negartile.com/wp-content/uploads/Kolorado_F4-scaled.jpg'
     ] },
   { brand: 'negar', modelFa: 'کنزو', model: 'KENZO', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
       'https://negartile.com/wp-content/uploads/Kenzo-F1.jpg',
       'https://negartile.com/wp-content/uploads/Kenzo-F2.jpg',
       'https://negartile.com/wp-content/uploads/Kenzo-F3.jpg',
-      'https://media.negartile.com/Kenzo-1.jpg'
+      'https://negartile.com/wp-content/uploads/Kenzo-1.jpg'
     ] },
   { brand: 'negar', modelFa: 'لئو طوسی', model: 'LEO LIGHT GRAY', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
-      'https://media.negartile.com/Leo-Light-Gray-1.jpg',
-      'https://media.negartile.com/Leo-Light-Gray-2.jpg',
-      'https://media.negartile.com/Leo-Light-Gray-4.jpg',
-      'https://media.negartile.com/Leo-60%C3%97120-2.jpg',
-      'https://media.negartile.com/Leo-60%C3%97120-1.jpg'
+      'https://negartile.com/wp-content/uploads/Leo-Light-Gray-1.jpg',
+      'https://negartile.com/wp-content/uploads/Leo-Light-Gray-2.jpg',
+      'https://negartile.com/wp-content/uploads/Leo-Light-Gray-4.jpg',
+      'https://negartile.com/wp-content/uploads/Leo-60%C3%97120-2.jpg',
+      'https://negartile.com/wp-content/uploads/Leo-60%C3%97120-1.jpg'
     ] },
   { brand: 'negar', modelFa: 'مادیرا طوسی تیره', model: 'MADEYRA DARK', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
-      'https://media.negartile.com/Madeyra-Dark_F1.jpg',
-      'https://media.negartile.com/Madeyra-Dark_F2.jpg',
-      'https://media.negartile.com/Madeyra-Dark_F3.jpg',
-      'https://media.negartile.com/Madeyra-Dark_F4.jpg',
-      'https://media.negartile.com/Madeyra.jpg'
+      'https://negartile.com/wp-content/uploads/Madeyra-Dark_F1.jpg',
+      'https://negartile.com/wp-content/uploads/Madeyra-Dark_F2.jpg',
+      'https://negartile.com/wp-content/uploads/Madeyra-Dark_F3.jpg',
+      'https://negartile.com/wp-content/uploads/Madeyra-Dark_F4.jpg',
+      'https://negartile.com/wp-content/uploads/Madeyra.jpg'
     ] },
   { brand: 'negar', modelFa: 'مادیرا طوسی روشن', model: 'MADEYRA LIGHT', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
-      'https://media.negartile.com/Madeyra-Light_F1.jpg',
-      'https://media.negartile.com/Madeyra-Light_F2.jpg',
-      'https://media.negartile.com/Madeyra-Light_F3.jpg',
-      'https://media.negartile.com/Madeyra-Light_F4.jpg',
-      'https://media.negartile.com/Madeyra-Light-Pamir-4.jpg',
-      'https://media.negartile.com/Madeyra-Light-Pamir-1-1.jpg',
-      'https://media.negartile.com/Madeyra-Light-Pamir-3-1.jpg',
-      'https://media.negartile.com/Madeyra-Light-Pamir-2-1.jpg'
+      'https://negartile.com/wp-content/uploads/Madeyra-Light_F1.jpg',
+      'https://negartile.com/wp-content/uploads/Madeyra-Light_F2.jpg',
+      'https://negartile.com/wp-content/uploads/Madeyra-Light_F3.jpg',
+      'https://negartile.com/wp-content/uploads/Madeyra-Light_F4.jpg',
+      'https://negartile.com/wp-content/uploads/Madeyra-Light-Pamir-4.jpg',
+      'https://negartile.com/wp-content/uploads/Madeyra-Light-Pamir-1-1.jpg',
+      'https://negartile.com/wp-content/uploads/Madeyra-Light-Pamir-3-1.jpg',
+      'https://negartile.com/wp-content/uploads/Madeyra-Light-Pamir-2-1.jpg'
     ] },
   { brand: 'negar', modelFa: 'مانیلا', model: 'MANILA', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
@@ -263,28 +263,28 @@ const NEGAR_PRODUCTS = [
     faces: [
       'https://negartile.com/wp-content/uploads/Merlin-F1.jpg',
       'https://negartile.com/wp-content/uploads/Merlin-F2.jpg',
-      'https://media.negartile.com/Merlin-new-2.jpg'
+      'https://negartile.com/wp-content/uploads/Merlin-new-2.jpg'
     ] },
   { brand: 'negar', modelFa: 'نوا طوسی', model: 'NEVA GRAY', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
-      'https://media.negartile.com/Neva_F1.jpg',
-      'https://media.negartile.com/Neva_F2.jpg',
-      'https://media.negartile.com/Neva_F3.jpg',
-      'https://media.negartile.com/Neva_F4.jpg',
-      'https://media.negartile.com/Neva.jpg'
+      'https://negartile.com/wp-content/uploads/Neva_F1.jpg',
+      'https://negartile.com/wp-content/uploads/Neva_F2.jpg',
+      'https://negartile.com/wp-content/uploads/Neva_F3.jpg',
+      'https://negartile.com/wp-content/uploads/Neva_F4.jpg',
+      'https://negartile.com/wp-content/uploads/Neva.jpg'
     ] },
   { brand: 'negar', modelFa: 'نیاگارا مشکی', model: 'NIAGARA DARK', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
       'https://negartile.com/wp-content/uploads/Niagara-Dark-_F1.jpg',
-      'https://media.negartile.com/Niagara-Dark_F2.jpg',
-      'https://media.negartile.com/Niagara-Dark_F3.jpg',
-      'https://media.negartile.com/Niagara-Dark_F4.jpg',
-      'https://media.negartile.com/Niagara.jpg'
+      'https://negartile.com/wp-content/uploads/Niagara-Dark_F2.jpg',
+      'https://negartile.com/wp-content/uploads/Niagara-Dark_F3.jpg',
+      'https://negartile.com/wp-content/uploads/Niagara-Dark_F4.jpg',
+      'https://negartile.com/wp-content/uploads/Niagara.jpg'
     ] },
   { brand: 'negar', modelFa: 'هوگو', model: 'HUGO', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
       'https://negartile.com/wp-content/uploads/Hugo.jpg',
-      'https://media.negartile.com/Hugo-1.jpg'
+      'https://negartile.com/wp-content/uploads/Hugo-1.jpg'
     ] },
   { brand: 'negar', modelFa: 'ولگا طوسی تیره', model: 'VOLGA DARK GRAY', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
@@ -292,7 +292,7 @@ const NEGAR_PRODUCTS = [
       'https://negartile.com/wp-content/uploads/Volga-Dark-Gray_F3-1.jpg',
       'https://negartile.com/wp-content/uploads/Volga-Dark-Gray_F2-1.jpg',
       'https://negartile.com/wp-content/uploads/Volga-Dark-Gray_F4-1.jpg',
-      'https://media.negartile.com/Volga.jpg',
+      'https://negartile.com/wp-content/uploads/Volga.jpg',
       'https://negartile.com/wp-content/uploads/Volga-1.jpg'
     ] }
 ];
