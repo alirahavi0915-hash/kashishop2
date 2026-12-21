@@ -229,9 +229,7 @@ const NEGAR_PRODUCTS = [
     faces: [
       'https://negartile.com/wp-content/uploads/Leo-Light-Gray-1.jpg',
       'https://negartile.com/wp-content/uploads/Leo-Light-Gray-2.jpg',
-      'https://negartile.com/wp-content/uploads/Leo-Light-Gray-4.jpg',
-      'https://negartile.com/wp-content/uploads/Leo-60%C3%97120-2.jpg',
-      'https://negartile.com/wp-content/uploads/Leo-60%C3%97120-1.jpg'
+      'https://negartile.com/wp-content/uploads/Leo-Light-Gray-4.jpg'
     ] },
   { brand: 'negar', modelFa: 'مادیرا طوسی تیره', model: 'MADEYRA DARK', colour: '', sizes: ['120x60'], finishes: ['matte'],
     faces: [
