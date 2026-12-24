@@ -81,7 +81,6 @@ const INVENTORY = [
   { brand: 'zohreh',   w: 120, h: 60,  finish: 'nano',  carton: 1.44 },
   { brand: 'zohreh',   w: 80,  h: 80,  finish: 'nano',  carton: 1.92 },
   { brand: 'swt',      w: 80,  h: 80,  finish: 'matte', carton: 1.92 },
-  { brand: 'paranda',  w: 120, h: 60,  finish: 'nano',  carton: 2.16 },
   { brand: 'besli',    w: 120, h: 60,  finish: 'nano',  carton: 2.16 }
 ];
 
@@ -178,6 +177,26 @@ if (typeof NEGAR_PRODUCTS !== 'undefined') {
           colour: p.colour || '',
           model: p.model, modelFa: p.modelFa,
           carton: DEFAULT_CARTON[sz] || 1.44,
+          image: p.faces[0],
+          images: p.faces
+        });
+      });
+    });
+  });
+}
+
+/* طرح‌های پراندا (paranda-designs.js) */
+if (typeof PRANDA_PRODUCTS !== 'undefined') {
+  PRANDA_PRODUCTS.forEach((p) => {
+    p.sizes.forEach((sz) => {
+      const [w, h] = sz.split('x').map(Number);
+
+      p.finishes.forEach((finish) => {
+        INVENTORY.push({
+          brand: 'paranda', w, h, finish,
+          colour: p.colour || '',
+          model: p.model, modelFa: p.modelFa,
+          carton: 2.16,
           image: p.faces[0],
           images: p.faces
         });
