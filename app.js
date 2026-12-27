@@ -943,17 +943,17 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !menu.hidden) closeMenu();
 });
 
-/* ---------- hero mosaic: ۹ کاشی، فعلاً عکس‌های فیروزه ---------- */
+/* ---------- hero mosaic: ۹ کاشی، از برندهای مختلف ---------- */
 const HERO_PHOTOS = [
-  'images/firouzeh-120x40-matte.jpg',
-  'images/firouzeh-120x60-matte.jpg',
-  'images/firouzeh-120x40-matte-2.jpg',
-  'images/firouzeh-20x120-matte.jpg',
   'images/firouzeh-75x75-matte.png',
-  'images/firouzeh-120x40-matte-3.jpg',
-  'images/firouzeh-120x40-matte-4.jpg',
-  'images/firouzeh-120x40-matte-5.jpg',
-  'images/firouzeh-120x40-matte-6.jpg'
+  'images/hero-pranda-blue.jpg',
+  'images/hero-negartile-dark.jpg',
+  'images/hero-zohreh-brown.jpg',
+  'images/hero-pranda-gold.jpg',
+  'images/hero-pars-black.jpg',
+  'images/hero-besli-gray.jpg',
+  'images/firouzeh-120x60-matte.jpg',
+  'images/hero-swt-tempo.jpg'
 ];
 
 function renderHeroMosaic() {
