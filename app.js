@@ -824,6 +824,10 @@ function bindCalc() {
 const menu = document.getElementById('menu');
 const menuOpen = document.getElementById('menu-open');
 const menuProducts = document.getElementById('menu-products');
+const menuSearchToggle = document.getElementById('menu-search-toggle');
+const menuSearchBox = document.getElementById('menu-search-box');
+const menuSearch = document.getElementById('menu-search');
+const menuSearchResults = document.getElementById('menu-search-results');
 const sizeBar = document.getElementById('size-bar');
 const sizeBarValue = document.getElementById('size-bar-value');
 const sizeClear = document.getElementById('size-clear');
@@ -832,6 +836,64 @@ const sizeLabelOf = (key) => {
   const [w, h] = key.split('x');
   return faDec(+w) + '×' + faDec(+h);
 };
+
+/* جست و جوی منو: نام طرح، برند، رنگ، ابعاد و لعاب (مات/براق/نانوپولیش) */
+function menuSearchText(it) {
+  return [
+    designName(it) || '',
+    it.modelFa || '',
+    it.model || '',
+    it.colour || '',
+    BRAND_LABEL[it.brand] || '',
+    sizeLabel(it),
+    FINISH_LABEL[it.finish] || '',
+    it.finish || ''
+  ].join(' ');
+}
+
+function renderMenuSearch() {
+  if (!menuSearch || !menuSearchResults) return;
+
+  const q = menuSearch.value.trim();
+  if (!q) {
+    menuSearchResults.innerHTML =
+      '<p class="menu__search-hint">نام طرح، برند، ابعاد (مثل ۱۲۰×۶۰) یا لعاب (مات، براق، نانوپولیش) را بنویس.</p>';
+    return;
+  }
+
+  const words = q.split(/\s+/).map(normFa).filter(Boolean);
+  const list = ITEMS.filter((it) => {
+    const hay = normFa(menuSearchText(it));
+    return words.every((w) => hay.includes(w));
+  });
+
+  if (!list.length) {
+    menuSearchResults.innerHTML = '<p class="menu__search-hint">چیزی با این عبارت پیدا نشد.</p>';
+    return;
+  }
+
+  const max = 40;
+  menuSearchResults.innerHTML =
+    '<p class="menu__search-count">' + faNum(list.length) + ' محصول پیدا شد</p>' +
+    list.slice(0, max).map((it) => {
+      const name = designName(it) || it.modelFa || it.model || '';
+      const label = BRAND_LABEL[it.brand] + (name ? ' ' + name : '');
+      return (
+        '<button class="menu__search-result" type="button" data-open="' + it.id + '">' +
+          (it.image
+            ? '<img src="' + it.image + '" alt="" loading="lazy">'
+            : '<span class="menu__search-noimg" aria-hidden="true"></span>') +
+          '<span class="menu__search-info">' +
+            '<strong>' + label + '</strong>' +
+            '<small>' + sizeLabel(it) + ' — ' + FINISH_LABEL[it.finish] + '</small>' +
+          '</span>' +
+        '</button>'
+      );
+    }).join('') +
+    (list.length > max
+      ? '<p class="menu__search-more">و ' + faNum(list.length - max) + ' مورد دیگر؛ عبارت دقیق‌تری بنویس.</p>'
+      : '');
+}
 
 function openMenu() {
   menu.hidden = false;
@@ -843,6 +905,10 @@ function closeMenu() {
   menu.hidden = true;
   menuOpen.setAttribute('aria-expanded', 'false');
   document.body.style.overflow = '';
+  if (menuSearchBox) menuSearchBox.hidden = true;
+  if (menuSearchToggle) menuSearchToggle.setAttribute('aria-expanded', 'false');
+  if (menuSearch) menuSearch.value = '';
+  if (menuSearchResults) menuSearchResults.innerHTML = '';
 }
 
 /* منو: محصولات → برندها → ابعاد هر برند؛ با هر ابعاد فقط محصولات همان ابعاد می‌آید */
@@ -894,6 +960,26 @@ menu.addEventListener('click', (e) => {
     return;
   }
 
+  const searchToggle = e.target.closest('#menu-search-toggle');
+  if (searchToggle) {
+    const open = menuSearchBox.hidden;
+    menuSearchBox.hidden = !open;
+    searchToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      renderMenuSearch();
+      menuSearch.focus();
+    }
+    return;
+  }
+
+  const searchResult = e.target.closest('#menu-search-results [data-open]');
+  if (searchResult) {
+    const id = searchResult.dataset.open;
+    closeMenu();
+    openModal(id);
+    return;
+  }
+
   const toggle = e.target.closest('[data-toggle]');
   if (toggle) {
     const box = document.getElementById('menu-' + toggle.dataset.toggle);
@@ -939,6 +1025,18 @@ sizeClear.addEventListener('click', () => {
   activeSize = 'all';
   renderAll();
 });
+if (menuSearch) {
+  menuSearch.addEventListener('input', renderMenuSearch);
+  menuSearch.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const first = menuSearchResults.querySelector('[data-open]');
+      if (first) {
+        e.preventDefault();
+        first.click();
+      }
+    }
+  });
+}
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !menu.hidden) closeMenu();
 });

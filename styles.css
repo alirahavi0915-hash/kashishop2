@@ -184,6 +184,41 @@ p{margin:0}
 .menu__row strong{font-weight:600;color:var(--ink-2)}
 .menu__row:hover strong{color:var(--accent)}
 
+/* جست و جو در منو */
+.menu__search{padding:.6rem 0 .5rem;border-bottom:1px solid var(--line)}
+.menu__search-input{
+  width:100%;font:inherit;font-size:.88rem;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:.55rem .7rem;outline:none;
+}
+.menu__search-input::placeholder{color:var(--muted)}
+.menu__search-input:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(28,90,168,.15)}
+.menu__search-results{display:flex;flex-direction:column;margin-top:.4rem;max-height:54vh;overflow:auto}
+.menu__search-hint,.menu__search-count,.menu__search-more{
+  margin:.35rem .1rem;font-size:.78rem;line-height:1.8;color:var(--muted);
+}
+.menu__search-result{
+  display:flex;align-items:center;gap:.65rem;width:100%;
+  font:inherit;text-align:start;background:none;border:0;
+  border-bottom:1px solid rgba(221,229,239,.7);
+  padding:.5rem .1rem;cursor:pointer;
+}
+.menu__search-result:last-of-type{border-bottom:0}
+.menu__search-result:hover{background:var(--accent-soft)}
+.menu__search-result img,.menu__search-noimg{
+  width:44px;height:44px;border-radius:8px;flex:0 0 auto;
+  object-fit:cover;background:var(--accent-soft);
+}
+.menu__search-info{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.menu__search-info strong{
+  font-size:.82rem;font-weight:700;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.menu__search-info small{
+  font-size:.7rem;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
 /* نوار ابعاد انتخاب‌شده بالای محصولات */
 .size-bar{
   display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;

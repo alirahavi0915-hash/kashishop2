@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -57,6 +57,15 @@
     <div class="menu__head">
       <span class="menu__title">منو</span>
       <button class="menu__close" data-menu-close aria-label="بستن">×</button>
+    </div>
+
+    <button class="menu__item" type="button" id="menu-search-toggle" aria-expanded="false" aria-controls="menu-search-box">
+      جست و جو
+      <span class="menu__chev" aria-hidden="true"><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5 6 6.5l5-5"/></svg></span>
+    </button>
+    <div class="menu__search" id="menu-search-box" hidden>
+      <input class="menu__search-input" id="menu-search" type="search" placeholder="نام طرح، برند، ابعاد، لعاب…" autocomplete="off" aria-label="جست و جو در محصولات">
+      <div class="menu__search-results" id="menu-search-results" role="listbox" aria-label="نتایج جست و جو"></div>
     </div>
 
     <a class="menu__item" href="#top" data-menu-close>صفحه اصلی</a>
@@ -417,12 +426,12 @@
   </a>
 </nav>
 
-<script src="paranda-designs.js?v=32"></script>
-<script src="negar-designs.js?v=32"></script>
-<script src="more-designs.js?v=32"></script>
-<script src="pars-designs.js?v=32"></script>
-<script src="designs.js?v=32"></script>
-<script src="shop.js?v=32"></script>
-<script src="app.js?v=32"></script>
+<script src="paranda-designs.js?v=33"></script>
+<script src="negar-designs.js?v=33"></script>
+<script src="more-designs.js?v=33"></script>
+<script src="pars-designs.js?v=33"></script>
+<script src="designs.js?v=33"></script>
+<script src="shop.js?v=33"></script>
+<script src="app.js?v=33"></script>
 </body>
 </html>
