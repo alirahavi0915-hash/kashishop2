@@ -508,7 +508,7 @@ p{margin:0}
 .card__meta{font-size:.83rem;color:var(--muted);display:flex;gap:.4rem;flex-wrap:wrap}
 .card__meta span{display:flex;align-items:center;gap:.4rem}
 .card__meta span+span::before{content:"";width:4px;height:4px;border-radius:50%;background:rgba(28,90,168,.35)}
-.card__foot{margin-top:auto;padding-top:.8rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.card__foot{margin-top:auto;padding-top:.8rem;display:flex;align-items:center;justify-content:flex-end;gap:.6rem}
 .price{font-size:.84rem;font-weight:700;color:var(--accent-dark)}
 .price small{display:block;font-size:.68rem;font-weight:500;color:var(--muted)}
 

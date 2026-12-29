@@ -361,7 +361,6 @@ function cardHTML(it, plain) {
           '<span>' + faNum(it.pcs) + ' عدد در کارتن</span>' +
         '</p>' +
         '<div class="card__foot">' +
-          '<span class="price">استعلام قیمت<small>' + faDec(Math.round(it.perM2 * 100) / 100) + ' عدد در متر</small></span>' +
           '<button class="btn btn--ghost btn--sm" data-open="' + it.id + '">جزئیات</button>' +
         '</div>' +
       '</div>' +
@@ -1103,7 +1102,7 @@ if (inventoryNote) {
   const sizeCount = new Set(ITEMS.map((it) => it.w + 'x' + it.h)).size;
   inventoryNote.textContent =
     faNum(ITEMS.length) + ' مدل موجود از ' + faNum(brandCount) + ' برند در ' +
-    faNum(sizeCount) + ' ابعاد — روی هر محصول بزنید برای مشخصات و استعلام قیمت.';
+    faNum(sizeCount) + ' ابعاد — روی هر محصول بزنید برای مشاهده مشخصات کامل.';
 }
 
 bindContacts();
