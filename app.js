@@ -521,11 +521,15 @@ document.addEventListener('click', (e) => {
 const modal = document.getElementById('modal');
 const modalContent = document.getElementById('modal-content');
 let lastFocus = null;
+let modalItem = null;
+let modalPhotoIndex = 0;
 
 function openModal(id) {
   const it = ITEMS.find((x) => x.id === id);
   if (!it) return;
   lastFocus = document.activeElement;
+  modalItem = it;
+  modalPhotoIndex = 0;
 
   const specs = [
     ['برند', BRAND_LABEL[it.brand]],
@@ -572,6 +576,9 @@ function openModal(id) {
         '<p class="table-card__note" style="margin-top:.9rem">' +
           'موجودی و قیمت روز را تأیید می‌کنیم؛ رنگ نهایی ممکن است با نور صفحه تفاوت داشته باشد.' +
         '</p>' +
+        '<button class="btn btn--ghost btn--block" type="button" data-share style="margin-top:.7rem">' +
+          'اشتراک‌گذاری عکس و لینک' +
+        '</button>' +
       '</div>' +
     '</div>';
 
@@ -586,15 +593,74 @@ function closeModal() {
   if (lastFocus) lastFocus.focus();
 }
 
+/* ---------- share ---------- */
+/* اشتراک‌گذاری عکس انتخاب‌شده همراه با لینک همان عکس؛ اگر مرورگر
+   نتوانست عکس را بردارد، لینک تنها را می‌فرستد و در آخر کپی می‌کند. */
+function absoluteUrl(src) {
+  try {
+    return new URL(src, location.href).href;
+  } catch (err) {
+    return src;
+  }
+}
+
+async function shareProduct(it, index) {
+  if (!it) return;
+  const photos = photosOf(it);
+  const src = photos[index] || photos[0];
+  const link = absoluteUrl(src);
+  const title = titleOf(it);
+  const text = title + '\n' + link;
+
+  if (navigator.share) {
+    /* اول تلاش برای فرستادن خود عکس */
+    try {
+      const res = await fetch(link, { mode: 'cors' });
+      if (res.ok) {
+        const blob = await res.blob();
+        const ext = (blob.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg').split('+')[0];
+        const file = new File([blob], 'kashi-' + it.id + '.' + ext, { type: blob.type || 'image/jpeg' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: title, text: text });
+          return;
+        }
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+
+    /* بعد لینک تنها */
+    try {
+      await navigator.share({ title: title, text: text, url: link });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    alert('لینک عکس کپی شد؛ می‌توانی در هر برنامه‌ای بفرستی.');
+  } catch (err) {
+    window.prompt('لینک عکس:', text);
+  }
+}
+
 grid.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-open]');
   if (btn) openModal(btn.dataset.open);
 });
 modal.addEventListener('click', (e) => {
+  const shareBtn = e.target.closest('[data-share]');
+  if (shareBtn) {
+    shareProduct(modalItem, modalPhotoIndex);
+    return;
+  }
   const thumb = e.target.closest('[data-photo]');
   if (thumb) {
     const main = modal.querySelector('.swatch__photo');
     if (main) main.src = thumb.dataset.photo;
+    modalPhotoIndex = Number(thumb.dataset.index) || 0;
     modal.querySelectorAll('[data-photo]').forEach((b) => {
       b.setAttribute('aria-current', b === thumb ? 'true' : 'false');
     });
