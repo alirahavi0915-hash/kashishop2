@@ -123,7 +123,6 @@ const DESIGNS = [
   [20, 120, 'نبولا', 'NEBULA', 'بژ', 'matte', 'dbbc21dce56117f5755c5374f9dbbe81.jpg'],
   [20, 120, 'جنسیس', 'GENSIS', 'قهوه ای', 'matte', 'b796271378972d205f06f179fef75112.jpg'],
   [20, 120, 'سالرنو', 'SALERNO', 'نسکافه‌ای', 'matte', '85d1a3b90c6e43cf881d52eedf318bdd.jpg'],
-  [20, 120, 'پریسکو', 'PRISCO', 'کرم روشن', 'matte', 'bafbc358f28989e1daacd8d8edbd6ea9.jpg'],
 
   /* ---------- طرح‌هایی که در لیست محصولات نبودند، از صفحه‌ی خودشان ---------- */
   [60, 120, 'ادونس', 'ADVANCE', 'کرم', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/31ea3a0a010b4087682c2c20cfbf5e80.jpg'],
