@@ -11,9 +11,7 @@ const DESIGNS = [
   [75, 75, 'آرکا', 'ARKA', 'کرم', 'matte', 'c24e888011e776aa73a00a284131b70b.jpg'],
   [75, 75, 'داکوتا', 'DAKOTA', 'قهوه ای', 'matte', '93122f34055c38f6ee21203fa846691f.png'],
   [75, 75, 'ساوانا', 'SAVANA', 'طوسی روشن', 'matte', '95e38c7127388e27b8e37298f04b375b.jpg'],
-  [75, 75, 'تایبر', 'TIBER', 'طوسی روشن', 'matte', 'b3adfac28062de57174f8f6083e7f70a.jpg'],
   [75, 75, 'ساوانا', 'SAVANA', 'طوسی تیره', 'matte', '158e1380f78c4786bc527edacab73afc.jpg'],
-  [75, 75, 'کاراملین', 'KARAMELLEN', 'کرم', 'matte', 'a82787feaed4a7a694624624f405d7d6.jpg'],
   [75, 75, 'آلیس', 'ALICE', 'کرم', 'gloss', '3b21b0d357ec3e7407eb921b56fcbe66.jpg'],
   [75, 75, 'برنادو کرم', 'BERNADO CREAM', 'کرم', 'matte', '12141364c9a29c26fbad24551b8b4f2f.jpg'],
   [75, 75, 'پاویا', 'PAVIA', 'طوسی روشن', 'matte', 'c401d4599a82fae3befd7848bdb76104.jpg'],
@@ -24,15 +22,9 @@ const DESIGNS = [
   [75, 75, 'پارادایس کرمی', 'PARADISE CREAM', 'کرم', 'gloss', 'b7192a20b07ab405020f43fb3d6bef0a.jpg'],
   [75, 75, 'آلبرتا', 'ALBERTA', 'طوسی', 'matte', 'c8e3705533f4a3206c988318aee04c67.jpg'],
   [75, 75, 'آیلند', 'ILAND', 'کرم', 'matte', 'e299a445b63a1a0151505c6a759d89db.jpg'],
-  [75, 75, 'مریلند', 'MERILAND', 'کرم', 'matte', 'f18a196e825a9f914b47a702fdf1de76.jpg'],
-  [75, 75, 'آلورا', 'ALORA', 'کرم', 'matte', 'a262a542e0dfb78948943df347c2e0d1.jpg'],
   [75, 75, 'کالیس', 'KALIS', 'کرم روشن', 'gloss', '237a7683348760a5def45e6c60d8ebbb.jpg'],
   [75, 75, 'کارن', 'KAREN', 'کرم روشن', 'gloss', 'b74a5cd6bb8278929ea2bfb6619be5ab.jpg'],
   [75, 75, 'سرنا', 'SERENA', 'طوسی', 'matte', 'a047e4283b2ba97eba94df6f8eed93e5.jpg'],
-  [75, 75, 'مدرن استون', 'MODERN STONE', 'طوسی', 'matte', '9b5288140bea44013c7ecaca96592420.jpg'],
-  [75, 75, 'گرانژ', 'GRUNGE', 'طوسی', 'matte', '0c67f04fb5a906d5668e491b44640f5b.jpg'],
-  [75, 75, 'رونیکا', 'RONIKA', 'کرم', 'matte', 'ad66fb5d8f2b47ca915bdce7b8a7197b.jpg'],
-  [75, 75, 'اتاوا', 'OTTAWA', 'کرم تیره', 'matte', '1460f958ad3ead9f376fe1e7e045383a.jpg'],
   [75, 75, 'موناکو', 'MONACO', 'طوسی', 'matte', '689b61a48d147ae53394c5eeb78838bd.jpg'],
 
   /* ---------- ۶۰×۱۲۰ ---------- */
@@ -104,7 +96,6 @@ const DESIGNS = [
   [60, 120, 'برنچ طوسی روشن', 'BRANCH LIGHT GRAY', 'طوسی روشن', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/2045de48fc6081fed7b6890ccbb40dd5.jpg'],
   [60, 120, 'برنچ', 'BRANCH DARK GRAY', 'طوسی تیره', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/1d3ce83237853157171527f5c4e42e4b.jpg'],
   [60, 120, 'برنادو', 'BERNADO GRAY', 'طوسی', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/99a24113d2c5a4bbaa72fc5f2aad01e4.png'],
-  [75, 75, 'برنچ آبی و نقره‌ای', 'BRANCH SILVER & BLUE', 'آبی نقره ای', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/6cd2fa765115be826be2b4a9f9b6e120.jpg'],
   [75, 75, 'ساتواریو', 'SATVARIO', 'طوسی', 'matte', 'https://www.firoozehtile.com/uploads/products/gallery/888a1468d0edefe64381e479b9c358bd.jpg'],
 
   /* ---------- برنادو طوسی روشن و تیره؛ روی سایت فیروزه فقط ۸۰×۱۲۰ هستند،
