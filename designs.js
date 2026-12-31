@@ -117,10 +117,8 @@ const DESIGNS = [
   [20, 120, 'سوفیا طوسی تیره', 'SOFIA DARK GRAY', 'طوسی تیره', 'matte', '64aff90101f746d7673e7b7e006aa670.jpg'],
   [20, 120, 'سوفیا طوسی روشن', 'SOFIA LIGHT GRAY', 'طوسی روشن', 'matte', 'ce8437dbf64caa048dc0605ec91c6b62.jpg'],
   [20, 120, 'فارست', 'FAREST', 'کرم', 'matte', '1853c47233842a9267b24c4acbb0b0fe.jpg'],
-  [20, 120, 'آیریس', 'IRIS', 'طوسی', 'matte', '85899a204db5c8224c0c65a61715e7c5.jpg'],
   [20, 120, 'لوگا', 'LOGA', 'قهوه ای', 'matte', 'aac1981d67d2860ec3adeddb6ddf45f9.jpg'],
   [20, 120, 'مگنوم', 'MAGNUM', 'کرم تیره', 'matte', 'f240e2e9a65f23f1a3fa3b499debeb0b.jpg'],
-  [20, 120, 'نبولا', 'NEBULA', 'بژ', 'matte', 'dbbc21dce56117f5755c5374f9dbbe81.jpg'],
   [20, 120, 'جنسیس', 'GENSIS', 'قهوه ای', 'matte', 'b796271378972d205f06f179fef75112.jpg'],
   [20, 120, 'سالرنو', 'SALERNO', 'نسکافه‌ای', 'matte', '85d1a3b90c6e43cf881d52eedf318bdd.jpg'],
 
