@@ -36,12 +36,9 @@ const DESIGNS = [
   [75, 75, 'موناکو', 'MONACO', 'طوسی', 'matte', '689b61a48d147ae53394c5eeb78838bd.jpg'],
 
   /* ---------- ۶۰×۱۲۰ ---------- */
-  [60, 120, 'مگانی', 'MEGANI', 'کرم قهوه ای', 'matte', '5c38620471fbd204b862663e8d5c19c3.jpg'],
   [60, 120, 'پابلیک طوسی', 'PUBLIC GRAY', 'طوسی', 'matte', 'db9a75589d442147cee4f338eb8e4de5.jpg'],
   [60, 120, 'پابلیک کرم', 'PUBLIC CR', 'کرم', 'matte', '2293702b448d995c2a9660db6f83ec5d.jpg'],
   [60, 120, 'بلمونت', 'BELMONT', 'کرم روشن', 'matte', '2ed7abe6c4be595e3438c0ae87a686cf.jpg'],
-  [60, 120, 'فلوریدا', 'FLORIDA', 'قهوه ای', 'matte', '7a425c617372313a4bf89ebee3923161.jpg'],
-  [60, 120, 'آیداهو', 'IDAHO', 'مشکی', 'matte', '6187a3afd383e345a5eb80d794a1126b.jpg'],
   [60, 120, 'کلای', 'CLAY', 'نسکافه‌ای', 'matte', '160e1ba230a8574b3e59c96a0ba3ddfc.jpg'],
   [60, 120, 'فرانسیس طوسی تیره', 'FRANSIS DARK GRAY', 'طوسی تیره', 'matte', '03d756c2e9f541494b763ca59b97a898.jpg'],
   [60, 120, 'موناریس طوسی روشن', 'MOONARIS', 'طوسی روشن', 'matte', 'a0138d44fd4c5a268d3682eb6ae08658.jpg'],
@@ -52,10 +49,8 @@ const DESIGNS = [
   [60, 120, 'ساوانا', 'SAVANA', 'طوسی تیره', 'matte', '3fe0082818b5255f49c7a8d049506d95.jpg'],
   [60, 120, 'ساوانا', 'SAVANA', 'طوسی روشن', 'matte', '65014723ba8d9cf47844565541955ecb.jpg'],
   [60, 120, 'راشل', 'RASHEL', 'کرم', 'matte', '552bb9ac8ce2921a67490df08fc54efd.jpg'],
-  [60, 120, 'فیونا', 'FIONA', 'صدفی', 'matte', '46a19b9325676ca2454aa66ba0cb9af2.jpg'],
   [60, 120, 'جاسپر قهوه‌ای', 'JOSPER', 'قهوه ای', 'matte', 'aed951f9c75e8f7ba5e7890cc1ccd76e.jpg'],
   [60, 120, 'پریما', 'PRIMA', 'طوسی', 'matte', 'd22178f7d9de1247e99ff7669b21ef52.jpg'],
-  [60, 120, 'دریم استون', 'DREAM STONE', 'کرم', 'matte', '82119c22ca27f53fe4e32c3349a61242.jpg'],
   [60, 120, 'تینتا', 'TINTA', 'سفید', 'matte', 'bb33d4d94fc8cabd2b1b33de2d1336d6.jpg'],
   [60, 120, 'جاسپر مشکی', 'JOSPER', 'مشکی', 'matte', '07bbf26619c8760114c6281f6f209468.jpg'],
   [60, 120, 'لئون', 'LEON', 'مشکی', 'matte', '5f3ede7be4848f87147fb2294a05c4a4.jpg'],
